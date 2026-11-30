@@ -15638,5 +15638,2236 @@
     ]
    }
   ]
+ },
+ "stjohns": {
+  "source": "https://www.sjc.edu/academic-programs/undergraduate/great-books-reading-list",
+  "retrieved": "2026-11-30",
+  "years": {
+   "F": "Freshman",
+   "S": "Sophomore",
+   "J": "Junior",
+   "N": "Senior"
+  },
+  "subjects": {
+   "A": "Philosophy, theology and psychology",
+   "B": "Literature",
+   "C": "Classical studies and Greek",
+   "D": "Natural sciences",
+   "E": "Mathematics",
+   "F": "French",
+   "G": "History, politics, law and economics",
+   "H": "Music and the arts"
+  },
+  "items": [
+   {
+    "y": "F",
+    "a": "Aeschylus",
+    "t": "Agamemnon, Libation Bearers, Eumenides, Prometheus Bound",
+    "sub": "ABC",
+    "w": [
+     "oresteia"
+    ]
+   },
+   {
+    "y": "F",
+    "a": "Archimedes",
+    "t": "“On the Equilibrium of Planes,” “On Floating Bodies”",
+    "sub": "DCE"
+   },
+   {
+    "y": "F",
+    "a": "Aristophanes",
+    "t": "Clouds",
+    "sub": "ABC",
+    "w": [
+     "aristophanes"
+    ]
+   },
+   {
+    "y": "F",
+    "a": "Aristotle",
+    "t": "Poetics, Physics, Metaphysics, Nicomachean Ethics, On Generation and Corruption, Politics, Parts of Animals, Generation of Animals",
+    "sub": "ADC",
+    "w": [
+     "poetics",
+     "aristotle-nature",
+     "ethics",
+     "politics"
+    ]
+   },
+   {
+    "y": "F",
+    "a": "Amedeo Avogadro",
+    "t": "“Essay on a Manner of Determining the Relative Masses of the Elementary Molecules of Bodies”",
+    "sub": "DE"
+   },
+   {
+    "y": "F",
+    "a": "Claude Berthollet",
+    "t": "“Excerpt from Essai de Statique Chimique”",
+    "sub": "DFE"
+   },
+   {
+    "y": "F",
+    "a": "Joseph Black",
+    "t": "“Extracts from Lectures on the Elements of Chemistry”",
+    "sub": "DE"
+   },
+   {
+    "y": "F",
+    "a": "Stanislao Cannizzaro",
+    "t": "“Letter to Professor S. De Luca”",
+    "sub": "DE"
+   },
+   {
+    "y": "F",
+    "a": "John Dalton",
+    "t": "“Extracts from A New System of Chemical Philosophy”",
+    "sub": "DE"
+   },
+   {
+    "y": "F",
+    "a": "Hans Driesch",
+    "t": "“The Science and Philosophy of the Organism”",
+    "sub": "DE"
+   },
+   {
+    "y": "F",
+    "a": "Euclid",
+    "t": "Elements",
+    "sub": "CE",
+    "w": [
+     "euclid"
+    ]
+   },
+   {
+    "y": "F",
+    "a": "Euripides",
+    "t": "Hippolytus, Bacchae",
+    "sub": "ABC",
+    "w": [
+     "bacchae"
+    ]
+   },
+   {
+    "y": "F",
+    "a": "Daniel Fahrenheit",
+    "t": "“The Fahrenheit Scale”",
+    "sub": "DE"
+   },
+   {
+    "y": "F",
+    "a": "Joseph-Louis Gay-Lussac",
+    "t": "“On the Expansion of Gases by Heat,” “Memoir on the Combination of Gaseous Substances with Each Other”",
+    "sub": "DFE"
+   },
+   {
+    "y": "F",
+    "a": "William Harvey",
+    "t": "On The Motion of the Heart and Blood in Animals",
+    "sub": "D"
+   },
+   {
+    "y": "F",
+    "a": "Herodotus",
+    "t": "Histories",
+    "sub": "GC",
+    "w": [
+     "herodotus"
+    ]
+   },
+   {
+    "y": "F",
+    "a": "Homer",
+    "t": "Iliad, Odyssey",
+    "sub": "AGBC",
+    "w": [
+     "iliad",
+     "odyssey"
+    ]
+   },
+   {
+    "y": "F",
+    "a": "Antoine Lavoisier",
+    "t": "Elements of Chemistry",
+    "sub": "DF"
+   },
+   {
+    "y": "F",
+    "a": "Lucretius",
+    "t": "On the Nature of Things",
+    "sub": "DC",
+    "w": [
+     "lucretius"
+    ]
+   },
+   {
+    "y": "F",
+    "a": "Edme Mariotte",
+    "t": "Essays",
+    "sub": "DFE"
+   },
+   {
+    "y": "F",
+    "a": "Dmitri Mendeleev",
+    "t": "“The Periodic Law of the Chemical Elements”",
+    "sub": "DE"
+   },
+   {
+    "y": "F",
+    "a": "Nicomachus",
+    "t": "Arithmetic",
+    "sub": "CE"
+   },
+   {
+    "y": "F",
+    "a": "Blaise Pascal",
+    "t": "Treatise on the Equilibrium of Liquids",
+    "sub": "DFE",
+    "r": [
+     "pascal"
+    ]
+   },
+   {
+    "y": "F",
+    "a": "Plato",
+    "t": "Meno, Gorgias, Republic, Apology, Crito, Phaedo, Symposium, Parmenides, Theaetetus, Sophist, Timaeus, Phaedrus",
+    "sub": "AGC",
+    "w": [
+     "apology",
+     "republic",
+     "symposium",
+     "gorgias"
+    ]
+   },
+   {
+    "y": "F",
+    "a": "Plutarch",
+    "t": "“Lycurgus,” “Solon”",
+    "sub": "AGC",
+    "w": [
+     "plutarch"
+    ]
+   },
+   {
+    "y": "F",
+    "a": "J.L. Proust",
+    "t": "“Excerpt from Sur Les Oxidations Metalliques”",
+    "sub": "DE"
+   },
+   {
+    "y": "F",
+    "a": "Ptolemy",
+    "t": "Almagest",
+    "sub": "DCE"
+   },
+   {
+    "y": "F",
+    "a": "Sappho",
+    "t": "Poems 1 and 31",
+    "sub": "BC",
+    "w": [
+     "sappho"
+    ]
+   },
+   {
+    "y": "F",
+    "a": "Sophocles",
+    "t": "Oedipus Rex, Oedipus at Colonus, Antigone, Philoctetes, Ajax",
+    "sub": "ABC",
+    "w": [
+     "theban"
+    ]
+   },
+   {
+    "y": "F",
+    "a": "Hans Spemann",
+    "t": "“The Organizer-Effect in Embryonic Development” (Nobel Lecture 1935), “Embryonic Development and Induction”",
+    "sub": "DE"
+   },
+   {
+    "y": "F",
+    "a": "J.J. Thomson",
+    "t": "“Extracts from System of Chemistry”",
+    "sub": "DE",
+    "an": "J. J. Thomson"
+   },
+   {
+    "y": "F",
+    "a": "Thucydides",
+    "t": "The History of the Peloponnesian War",
+    "sub": "GC",
+    "w": [
+     "thucydides"
+    ]
+   },
+   {
+    "y": "F",
+    "a": "Rudolf Virchow",
+    "t": "“Cellular Pathology Lectures”",
+    "sub": "DE"
+   },
+   {
+    "y": "F",
+    "a": "Virginia Woolf",
+    "t": "On Not Knowing Greek",
+    "sub": "BC",
+    "r": [
+     "woolf"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Hebrew Bible",
+    "t": "",
+    "sub": "A",
+    "w": [
+     "genesis",
+     "exodus",
+     "samuel",
+     "job",
+     "wisdom",
+     "isaiah"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "New Testament",
+    "t": "",
+    "sub": "A",
+    "w": [
+     "gospels",
+     "paul",
+     "revelation"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Dante Alighieri",
+    "t": "Divine Comedy",
+    "sub": "AB",
+    "w": [
+     "commedia"
+    ],
+    "r": [
+     "vita-nuova"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Anselm",
+    "t": "Proslogium",
+    "sub": "A",
+    "w": [
+     "anselm"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Apollonius",
+    "t": "Conics",
+    "sub": "CE"
+   },
+   {
+    "y": "S",
+    "a": "Thomas Aquinas",
+    "t": "Summa Theologiae",
+    "sub": "A",
+    "w": [
+     "aquinas"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Aristotle",
+    "t": "De Anima, On Interpretation, Prior Analytics, Categories",
+    "sub": "ADC",
+    "w": [
+     "aristotle-nature"
+    ],
+    "r": [
+     "poetics",
+     "ethics",
+     "politics"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Augustine",
+    "t": "Confessions",
+    "sub": "AC",
+    "w": [
+     "confessions"
+    ],
+    "r": [
+     "city-of-god"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Johann Sebastian Bach",
+    "t": "St. Matthew Passion, Inventions",
+    "sub": "H"
+   },
+   {
+    "y": "S",
+    "a": "Francis Bacon",
+    "t": "Novum Organum",
+    "sub": "AD",
+    "w": [
+     "bacon"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Aphra Behn",
+    "t": "“The Disappointment”",
+    "sub": "B"
+   },
+   {
+    "y": "S",
+    "a": "Anne Bradstreet",
+    "t": "Poems",
+    "sub": "B"
+   },
+   {
+    "y": "S",
+    "a": "Geoffrey Chaucer",
+    "t": "Canterbury Tales",
+    "sub": "AB",
+    "w": [
+     "chaucer"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Nicolaus Copernicus",
+    "t": "On the Revolution of the Heavenly Spheres",
+    "sub": "DE"
+   },
+   {
+    "y": "S",
+    "a": "Giovanni Pierluigi da Palestrina",
+    "t": "Missa Papae Marcelli",
+    "sub": "H"
+   },
+   {
+    "y": "S",
+    "a": "Michel de Montaigne",
+    "t": "Essays",
+    "sub": "ABF",
+    "w": [
+     "montaigne"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "René Descartes",
+    "t": "Geometry, Discourse on Method",
+    "sub": "ADFE",
+    "w": [
+     "descartes"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "John Donne",
+    "t": "Poems",
+    "sub": "B",
+    "w": [
+     "donne"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Princess Elisabeth",
+    "t": "The Correspondence Between Princess Elisabeth of Bohemia and René Descartes",
+    "sub": "A"
+   },
+   {
+    "y": "S",
+    "a": "Epictetus",
+    "t": "Discourses, Manual",
+    "sub": "AC",
+    "w": [
+     "epictetus"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Joseph Haydn",
+    "t": "Quartets",
+    "sub": "H"
+   },
+   {
+    "y": "S",
+    "a": "Johannes Kepler",
+    "t": "Astronomia Nova",
+    "sub": "DE"
+   },
+   {
+    "y": "S",
+    "a": "Livy",
+    "t": "Early History of Rome",
+    "sub": "GC",
+    "w": [
+     "livy"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Anne Locke",
+    "t": "Poems",
+    "sub": "B"
+   },
+   {
+    "y": "S",
+    "a": "Niccolò Machiavelli",
+    "t": "The Prince, Discourses",
+    "sub": "AG",
+    "w": [
+     "prince",
+     "discourses"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Maimonides",
+    "t": "Guide for the Perplexed",
+    "sub": "A",
+    "w": [
+     "maimonides"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Andrew Marvell",
+    "t": "Poems",
+    "sub": "B"
+   },
+   {
+    "y": "S",
+    "a": "Claudio Monteverdi",
+    "t": "L’Orfeo",
+    "sub": "H"
+   },
+   {
+    "y": "S",
+    "a": "Wolfgang Amadeus Mozart",
+    "t": "Operas",
+    "sub": "H"
+   },
+   {
+    "y": "S",
+    "a": "Albert Murray",
+    "t": "Stomping the Blues",
+    "sub": "H"
+   },
+   {
+    "y": "S",
+    "a": "Blaise Pascal",
+    "t": "Generation of Conic Sections",
+    "sub": "FE",
+    "r": [
+     "pascal"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Plotinus",
+    "t": "The Enneads",
+    "sub": "AC",
+    "w": [
+     "plotinus"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Plutarch",
+    "t": "“Caesar,” “Cato the Younger,” “Antony,” “Brutus”",
+    "sub": "AGC",
+    "w": [
+     "plutarch"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Ptolemy",
+    "t": "Almagest",
+    "sub": "DCFE"
+   },
+   {
+    "y": "S",
+    "a": "Sappho",
+    "t": "Poems",
+    "sub": "BC",
+    "w": [
+     "sappho"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Franz Schubert",
+    "t": "Songs",
+    "sub": "H"
+   },
+   {
+    "y": "S",
+    "a": "William Shakespeare",
+    "t": "Richard II, Henry IV, The Tempest, As You Like It, Hamlet, Othello, Macbeth, King Lear, and Sonnets",
+    "sub": "AB",
+    "w": [
+     "henriad",
+     "tempest",
+     "comedies",
+     "hamlet",
+     "othello",
+     "macbeth",
+     "lear",
+     "sonnets"
+    ],
+    "r": [
+     "antony"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Igor Stravinsky",
+    "t": "Symphony of Psalms",
+    "sub": "H"
+   },
+   {
+    "y": "S",
+    "a": "Tacitus",
+    "t": "Annals",
+    "sub": "AGC",
+    "w": [
+     "tacitus"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Ludwig van Beethoven",
+    "t": "Third Symphony",
+    "sub": "H"
+   },
+   {
+    "y": "S",
+    "a": "François Viète",
+    "t": "Introduction to the Analytical Art",
+    "sub": "FE"
+   },
+   {
+    "y": "S",
+    "a": "Virgil",
+    "t": "Aeneid",
+    "sub": "ABC",
+    "w": [
+     "aeneid"
+    ]
+   },
+   {
+    "y": "S",
+    "a": "Lady Mary Wroth",
+    "t": "“A Crown of Sonnets Dedicated to Love”",
+    "sub": "B"
+   },
+   {
+    "y": "J",
+    "a": "United States Historical Documents",
+    "t": "Articles of Confederation, Declaration of Independence, Constitution of the United States of America",
+    "sub": "G",
+    "w": [
+     "federalist"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "André-Marie Ampère",
+    "t": "Essays",
+    "sub": "DFE"
+   },
+   {
+    "y": "J",
+    "a": "Jane Austen",
+    "t": "Pride and Prejudice, Emma",
+    "sub": "B",
+    "w": [
+     "emma"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Daniel Bernoulli",
+    "t": "“On the Vibrating String”",
+    "sub": "DE"
+   },
+   {
+    "y": "J",
+    "a": "Miguel de Cervantes",
+    "t": "Don Quixote",
+    "sub": "B",
+    "w": [
+     "quixote"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Charles-Augustin de Coulomb",
+    "t": "“Excerpts from Coulomb’s Mémoires sur l’électricité et le magnétisme”",
+    "sub": "DF"
+   },
+   {
+    "y": "J",
+    "a": "Madame de La Fayette",
+    "t": "Princess of Clèves",
+    "sub": "BF"
+   },
+   {
+    "y": "J",
+    "a": "Jean de La Fontaine",
+    "t": "Fables",
+    "sub": "BF"
+   },
+   {
+    "y": "J",
+    "a": "François de La Rochefoucauld",
+    "t": "Maxims",
+    "sub": "ABF",
+    "w": [
+     "larochefoucauld"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Richard Dedekind",
+    "t": "Essays on the Theory of Numbers",
+    "sub": "GE"
+   },
+   {
+    "y": "J",
+    "a": "René Descartes",
+    "t": "Meditations, Rules for the Direction of the Mind",
+    "sub": "ADF",
+    "w": [
+     "descartes"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "George Eliot",
+    "t": "Middlemarch",
+    "sub": "B",
+    "w": [
+     "middlemarch"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Leonhard Euler",
+    "t": "“Remarks on the Preceding Papers by Mr. Bernoulli”",
+    "sub": "E"
+   },
+   {
+    "y": "J",
+    "a": "Michael Faraday",
+    "t": "“Experimental Researches in Electricity”",
+    "sub": "DE"
+   },
+   {
+    "y": "J",
+    "a": "Benjamin Franklin",
+    "t": "“Excerpt from several letters to Peter Collinson on the nature of electricity”",
+    "sub": "DE"
+   },
+   {
+    "y": "J",
+    "a": "Galileo Galilei",
+    "t": "Two New Sciences",
+    "sub": "DE",
+    "r": [
+     "galileo"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "William Gilbert",
+    "t": "“De Magnete”",
+    "sub": "D"
+   },
+   {
+    "y": "J",
+    "a": "Hamilton, Jay, and Madison",
+    "t": "The Federalist",
+    "sub": "G",
+    "w": [
+     "federalist"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Nathaniel Hawthorne",
+    "t": "The Scarlet Letter",
+    "sub": "B",
+    "w": [
+     "scarlet-letter"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Thomas Hobbes",
+    "t": "Leviathan",
+    "sub": "AG",
+    "w": [
+     "leviathan"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "David Hume",
+    "t": "Treatise of Human Nature",
+    "sub": "ADG",
+    "r": [
+     "hume"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Christiaan Huygens",
+    "t": "Treatise on Light, On the Movement of Bodies by Impact",
+    "sub": "DE"
+   },
+   {
+    "y": "J",
+    "a": "Immanuel Kant",
+    "t": "Critique of Pure Reason, Foundations of the Metaphysics of Morals",
+    "sub": "AG",
+    "w": [
+     "kant-critique",
+     "kant-groundwork"
+    ],
+    "r": [
+     "kant-political"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Gottfried Wilhelm Leibniz",
+    "t": "Monadology, Discourse on Metaphysics, Essay on Dynamics, Philosophical Essays, Principles of Nature and Grace",
+    "sub": "ADE"
+   },
+   {
+    "y": "J",
+    "a": "John Locke",
+    "t": "Second Treatise of Government",
+    "sub": "AG",
+    "w": [
+     "locke"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "James Clerk Maxwell",
+    "t": "“On Faraday’s Lines of Force,” “On Physical Lines of Force,” “A Dynamical Theory of the Electromagnetic Field”",
+    "sub": "D"
+   },
+   {
+    "y": "J",
+    "a": "John Milton",
+    "t": "Paradise Lost",
+    "sub": "AB",
+    "w": [
+     "paradise-lost"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Molière",
+    "t": "Le Misanthrope",
+    "sub": "ABF",
+    "w": [
+     "moliere"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Wolfgang Amadeus Mozart",
+    "t": "Don Giovanni",
+    "sub": "H"
+   },
+   {
+    "y": "J",
+    "a": "Isaac Newton",
+    "t": "Principia Mathematica",
+    "sub": "DE"
+   },
+   {
+    "y": "J",
+    "a": "Jean-Antoine Nollet",
+    "t": "“Observations on Several New Electrical Phenomena”",
+    "sub": "D"
+   },
+   {
+    "y": "J",
+    "a": "Hans Christian Ørsted",
+    "t": "“Experiments concerning the efficacy of electric conflict on the magnetic needle”",
+    "sub": "D"
+   },
+   {
+    "y": "J",
+    "a": "Blaise Pascal",
+    "t": "Pensées",
+    "sub": "AF",
+    "w": [
+     "pascal"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Jean Racine",
+    "t": "Phèdre",
+    "sub": "BF",
+    "w": [
+     "racine"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Jean-Jacques Rousseau",
+    "t": "Social Contract, The Origin of Inequality",
+    "sub": "AGF",
+    "w": [
+     "rousseau"
+    ],
+    "r": [
+     "rousseau-confessions"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Adam Smith",
+    "t": "Wealth of Nations",
+    "sub": "G",
+    "w": [
+     "smith-wn"
+    ],
+    "r": [
+     "smith-tms"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Baruch Spinoza",
+    "t": "Theologico-Political Treatise, Ethics",
+    "sub": "A",
+    "w": [
+     "spinoza"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Jonathan Swift",
+    "t": "Gulliver’s Travels",
+    "sub": "AB",
+    "w": [
+     "gulliver"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Brook Taylor",
+    "t": "“On the motion of the stretched string”",
+    "sub": "D"
+   },
+   {
+    "y": "J",
+    "a": "Mark Twain",
+    "t": "The Adventures of Huckleberry Finn",
+    "sub": "B",
+    "w": [
+     "huck-finn"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Alessandro Volta",
+    "t": "“On the Electricity excited by the mere contact of conducting substances of different kinds”",
+    "sub": "D"
+   },
+   {
+    "y": "J",
+    "a": "William Wordsworth",
+    "t": "The Two-Part Prelude of 1799",
+    "sub": "H",
+    "w": [
+     "wordsworth"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Richard Wagner",
+    "t": "Tristan and Isolde",
+    "sub": "H"
+   },
+   {
+    "y": "J",
+    "a": "Thomas Young",
+    "t": "“On the Nature of Light and Colors”",
+    "sub": "D"
+   },
+   {
+    "y": "J",
+    "a": "Hannah Arendt",
+    "t": "The Human Condition",
+    "sub": "AG",
+    "x": 1,
+    "w": [
+     "arendt"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Samuel Beckett",
+    "t": "Waiting for Godot",
+    "sub": "F",
+    "x": 1,
+    "w": [
+     "beckett"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "The Bhagavad Gita",
+    "t": "",
+    "sub": "A",
+    "x": 1,
+    "w": [
+     "gita"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Albert Camus",
+    "t": "The Stranger",
+    "sub": "A",
+    "x": 1,
+    "w": [
+     "camus"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Daode jing",
+    "t": "",
+    "sub": "A",
+    "x": 1,
+    "an": "Daodejing",
+    "w": [
+     "zhuangzi"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Madame de Sévigne",
+    "t": "Letters",
+    "sub": "BF",
+    "x": 1,
+    "an": "Madame de Sévigné"
+   },
+   {
+    "y": "J",
+    "a": "Fyodor Dostoevsky",
+    "t": "The Devils",
+    "sub": "B",
+    "x": 1,
+    "r": [
+     "notes-underground",
+     "crime-punishment",
+     "karamazov"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Marcel Duchamp",
+    "t": "Essays",
+    "sub": "H",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Ralph Ellison",
+    "t": "Invisible Man",
+    "sub": "B",
+    "x": 1,
+    "w": [
+     "invisible-man"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Euripides",
+    "t": "Alcestis; Medea; Hecuba; The Trojan Women",
+    "sub": "B",
+    "x": 1,
+    "w": [
+     "bacchae"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Richard Feynman",
+    "t": "QED",
+    "sub": "DE",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Gustave Flaubert",
+    "t": "Madame Bovary",
+    "sub": "BF",
+    "x": 1,
+    "w": [
+     "bovary"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Michel Foucault",
+    "t": "Discipline and Punish; Security, Territory, and Population",
+    "sub": "A",
+    "x": 1,
+    "w": [
+     "foucault"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Gabriel García Márquez",
+    "t": "One Hundred Years of Solitude",
+    "sub": "B",
+    "x": 1,
+    "w": [
+     "solitude"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Edward Gibbon",
+    "t": "History of the Decline and Fall of the Roman Empire",
+    "sub": "GC",
+    "x": 1,
+    "w": [
+     "gibbon"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "G. H. Hardy",
+    "t": "A Course of Pure Mathematics",
+    "sub": "E",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Georg Hegel",
+    "t": "Philosophy of Nature, Elements of Philosophy of Right",
+    "sub": "AD",
+    "x": 1,
+    "an": "G. W. F. Hegel",
+    "r": [
+     "hegel"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Martin Heidegger",
+    "t": "What is Metaphysics?",
+    "sub": "A",
+    "x": 1,
+    "r": [
+     "heidegger"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Alfred Hitchcock",
+    "t": "Selected movies",
+    "sub": "B",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Henry James",
+    "t": "The Portrait of a Lady",
+    "sub": "B",
+    "x": 1,
+    "w": [
+     "portrait-lady"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "James Joyce",
+    "t": "Ulysses",
+    "sub": "B",
+    "x": 1,
+    "w": [
+     "ulysses"
+    ],
+    "r": [
+     "dubliners"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Soren Kierkegaard",
+    "t": "Either/Or",
+    "sub": "A",
+    "x": 1,
+    "an": "Søren Kierkegaard",
+    "r": [
+     "kierkegaard"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Laozi",
+    "t": "Dao De Jing",
+    "sub": "A",
+    "x": 1,
+    "w": [
+     "zhuangzi"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Halldór Laxness",
+    "t": "Independent People",
+    "sub": "B",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Emmanuel Levinas",
+    "t": "Totality and Infinity",
+    "sub": "A",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Konrad Lorenz",
+    "t": "Studies in Animal and Human Behavior",
+    "sub": "D",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Jorge Luis Borges",
+    "t": "Ficciones",
+    "sub": "B",
+    "x": 1,
+    "w": [
+     "borges"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Ibn Mājah",
+    "t": "The Sunan",
+    "sub": "A",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Édouard Manet",
+    "t": "Art",
+    "sub": "FH",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Herman Melville",
+    "t": "Moby Dick",
+    "sub": "B",
+    "x": 1,
+    "w": [
+     "moby-dick"
+    ],
+    "r": [
+     "bartleby"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Arthur Miller",
+    "t": "Death of a Salesman",
+    "sub": "B",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Toni Morrison",
+    "t": "Beloved",
+    "sub": "B",
+    "x": 1,
+    "w": [
+     "beloved"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Friedrich Nietzsche",
+    "t": "Gay Science",
+    "sub": "A",
+    "x": 1,
+    "r": [
+     "genealogy",
+     "birth-of-tragedy"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Flannery O’Connor",
+    "t": "Wise Blood",
+    "sub": "B",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Thomas Piketty",
+    "t": "Capital",
+    "sub": "G",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Marcel Proust",
+    "t": "Swann’s Way, Remembrance of Things Past",
+    "sub": "B",
+    "x": 1,
+    "w": [
+     "proust"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Ranier Maria Rilke",
+    "t": "The Notebooks of Malte Laurids Brigge",
+    "sub": "A",
+    "x": 1,
+    "an": "Rainer Maria Rilke",
+    "r": [
+     "rilke"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "The Rise and Decline of the Roman Republic",
+    "t": "",
+    "sub": "G",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Jean-Jacques Rousseau",
+    "t": "Emile",
+    "sub": "A",
+    "x": 1,
+    "r": [
+     "rousseau",
+     "rousseau-confessions"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Bertrand Russell",
+    "t": "An Introduction to Mathematical Philosophy",
+    "sub": "AE",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "William Shakespeare",
+    "t": "Measure for Measure",
+    "sub": "B",
+    "x": 1,
+    "r": [
+     "hamlet",
+     "lear",
+     "henriad",
+     "macbeth",
+     "othello",
+     "antony",
+     "comedies",
+     "tempest",
+     "sonnets"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Oswald Spengler",
+    "t": "The Decline of the West",
+    "sub": "G",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Igor Stravinsky",
+    "t": "Music",
+    "sub": "H",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Voltaire",
+    "t": "Candide",
+    "sub": "AF",
+    "x": 1,
+    "w": [
+     "candide"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Eudora Welty",
+    "t": "Short stories",
+    "sub": "B",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Tennesee Williams",
+    "t": "A Streetcar Named Desire",
+    "sub": "B",
+    "x": 1,
+    "an": "Tennessee Williams"
+   },
+   {
+    "y": "J",
+    "a": "Zhuangzi",
+    "t": "The Works of Zhuangzi",
+    "sub": "A",
+    "x": 1,
+    "w": [
+     "zhuangzi"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Virginia Woolf",
+    "t": "The Waves",
+    "sub": "B",
+    "x": 1,
+    "r": [
+     "woolf"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "James Joyce",
+    "t": "Finnegans Wake",
+    "sub": "B",
+    "x": 1,
+    "r": [
+     "ulysses",
+     "dubliners"
+    ]
+   },
+   {
+    "y": "J",
+    "a": "Kate Chopin",
+    "t": "The Awakening",
+    "sub": "B",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Zora Neale Hurston",
+    "t": "Their Eyes Were Watching God",
+    "sub": "B",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "V.S. Naipaul",
+    "t": "A House for Mr. Biswas",
+    "sub": "B",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "William Gaddis",
+    "t": "The Recognitions",
+    "sub": "B",
+    "x": 1
+   },
+   {
+    "y": "J",
+    "a": "Neuroscience",
+    "t": "",
+    "sub": "DE",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "United States Supreme Court Decisions",
+    "t": "",
+    "sub": "G"
+   },
+   {
+    "y": "N",
+    "a": "James Baldwin",
+    "t": "Stranger in the Village, The Fire Next Time",
+    "sub": "AGB",
+    "w": [
+     "baldwin"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Charles Baudelaire",
+    "t": "Les Fleurs du Mal",
+    "sub": "BF",
+    "w": [
+     "baudelaire"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "George Beadle & Edward Tatum",
+    "t": "Essays",
+    "sub": "DE"
+   },
+   {
+    "y": "N",
+    "a": "Elizabeth Bishop",
+    "t": "Poems",
+    "sub": "B"
+   },
+   {
+    "y": "N",
+    "a": "Niels Bohr",
+    "t": "“On the Spectrum of Hydrogen”",
+    "sub": "D"
+   },
+   {
+    "y": "N",
+    "a": "Theodor Boveri",
+    "t": "Essays",
+    "sub": "DE"
+   },
+   {
+    "y": "N",
+    "a": "Gwendolyn Brooks",
+    "t": "Sonnets from Children of the Poor",
+    "sub": "B"
+   },
+   {
+    "y": "N",
+    "a": "Joseph Conrad",
+    "t": "Heart of Darkness",
+    "sub": "A",
+    "w": [
+     "heart-darkness"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Charles Darwin",
+    "t": "Origin of Species",
+    "sub": "AD",
+    "w": [
+     "darwin"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Clinton Davisson",
+    "t": "Essays",
+    "sub": "DE"
+   },
+   {
+    "y": "N",
+    "a": "Simone de Beauvoir",
+    "t": "The Second Sex",
+    "sub": "AGF",
+    "w": [
+     "beauvoir"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Louis de Broglie",
+    "t": "“Matter Waves”",
+    "sub": "D"
+   },
+   {
+    "y": "N",
+    "a": "Alexis de Tocqueville",
+    "t": "Democracy in America",
+    "sub": "GF",
+    "w": [
+     "tocqueville"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Emily Dickinson",
+    "t": "Poems",
+    "sub": "B",
+    "w": [
+     "dickinson"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Fyodor Dostoevsky",
+    "t": "Brothers Karamazov",
+    "sub": "B",
+    "w": [
+     "karamazov"
+    ],
+    "r": [
+     "notes-underground",
+     "crime-punishment"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Frederick Douglass",
+    "t": "Selected speeches",
+    "sub": "G",
+    "r": [
+     "douglass"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "W. E. B. Du Bois",
+    "t": "The Souls of Black Folk",
+    "sub": "AG",
+    "w": [
+     "dubois"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Albert Einstein",
+    "t": "“Relativity,” “On the Electrodynamics of Moving Bodies,” “On the Influence of Gravitation on the Propagation of Light,” “The Foundation of the General Theory of Relativity,” “Does the Inertia of a Body Depend upon its Energy Content?”",
+    "sub": "DE"
+   },
+   {
+    "y": "N",
+    "a": "T. S. Eliot",
+    "t": "Poems",
+    "sub": "B",
+    "w": [
+     "waste-land"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Michael Faraday",
+    "t": "“On the Absolute Quantity of Electricity Associated with the Particles or Atoms of Matter”",
+    "sub": "D"
+   },
+   {
+    "y": "N",
+    "a": "William Faulkner",
+    "t": "Go Down, Moses",
+    "sub": "AGB",
+    "r": [
+     "faulkner"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Gustave Flaubert",
+    "t": "Un Coeur Simple",
+    "sub": "BF",
+    "r": [
+     "bovary"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Sigmund Freud",
+    "t": "Introductory Lectures on Psychoanalysis, Mourning and Melancholia, Beyond the Pleasure Principle",
+    "sub": "A",
+    "r": [
+     "freud"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Hamilton, Jay, and Madison",
+    "t": "The Federalist Papers",
+    "sub": "G",
+    "w": [
+     "federalist"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "G. H. Hardy",
+    "t": "“Mendelian Proportions in a Mixed Population”",
+    "sub": "E"
+   },
+   {
+    "y": "N",
+    "a": "Georg Hegel",
+    "t": "Phenomenology of Mind",
+    "sub": "AD",
+    "an": "G. W. F. Hegel",
+    "w": [
+     "hegel"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Martin Heidegger",
+    "t": "Basic Writings, The Word of Nietzsche: God is Dead, Introduction to Metaphysics",
+    "sub": "A",
+    "w": [
+     "heidegger"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Werner Karl Heisenberg",
+    "t": "“Critique of the Physical Concepts of the Particle Picture”",
+    "sub": "D"
+   },
+   {
+    "y": "N",
+    "a": "Edmund Husserl",
+    "t": "The Crisis of the European Sciences and Transcendental Phenomenology",
+    "sub": "ADG"
+   },
+   {
+    "y": "N",
+    "a": "François Jacob & Jacques Monod",
+    "t": "Essays",
+    "sub": "DF"
+   },
+   {
+    "y": "N",
+    "a": "Søren Kierkegaard",
+    "t": "Philosophical Fragments, Fear and Trembling",
+    "sub": "A",
+    "w": [
+     "kierkegaard"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Jean-Baptiste Lamarck",
+    "t": "“Zoological Philosophy”",
+    "sub": "D"
+   },
+   {
+    "y": "N",
+    "a": "Abraham Lincoln",
+    "t": "Selected speeches",
+    "sub": "G",
+    "w": [
+     "lincoln"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Nikolai Lobachevsky",
+    "t": "Theory of Parallels",
+    "sub": "DE"
+   },
+   {
+    "y": "N",
+    "a": "Karl Marx",
+    "t": "Capital, The Economic and Philosophic Manuscripts of 1844, The German Ideology",
+    "sub": "AG",
+    "w": [
+     "marx"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Herman Melville",
+    "t": "Benito Cereno",
+    "sub": "B",
+    "r": [
+     "moby-dick",
+     "bartleby"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Gregor Mendel",
+    "t": "“Experiments with Plant Hybridization”",
+    "sub": "D"
+   },
+   {
+    "y": "N",
+    "a": "Hermann Minkowski",
+    "t": "“Space and Time”",
+    "sub": "D"
+   },
+   {
+    "y": "N",
+    "a": "Robert Andrews Millikan",
+    "t": "“The Electron”",
+    "sub": "D"
+   },
+   {
+    "y": "N",
+    "a": "Wolfgang Amadeus Mozart",
+    "t": "Don Giovanni",
+    "sub": "H"
+   },
+   {
+    "y": "N",
+    "a": "Thomas Morgan",
+    "t": "Evolution and Genetics, “The Chromosomes and Mendel’s Two Laws,” “The Linkage Groups and the Chromosomes,” “Sex-Linked Inheritance,” “Crossing-Over”",
+    "sub": "D",
+    "an": "Thomas Hunt Morgan"
+   },
+   {
+    "y": "N",
+    "a": "Toni Morrison",
+    "t": "Song of Solomon",
+    "sub": "B",
+    "r": [
+     "beloved"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Friedrich Nietzsche",
+    "t": "Beyond Good and Evil",
+    "sub": "A",
+    "r": [
+     "genealogy",
+     "birth-of-tragedy"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Flannery O’Connor",
+    "t": "Good Country People, Revelation, The Displaced Person",
+    "sub": "B"
+   },
+   {
+    "y": "N",
+    "a": "Sylvia Plath",
+    "t": "Poems",
+    "sub": "B"
+   },
+   {
+    "y": "N",
+    "a": "Max Planck",
+    "t": "“The Quantum Hypothesis”",
+    "sub": "D"
+   },
+   {
+    "y": "N",
+    "a": "Plato",
+    "t": "Phaedrus",
+    "sub": "ABC",
+    "w": [
+     "symposium"
+    ],
+    "r": [
+     "republic",
+     "apology",
+     "gorgias"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Arthur Rimbaud",
+    "t": "Poems",
+    "sub": "BF"
+   },
+   {
+    "y": "N",
+    "a": "Ernest Rutherford",
+    "t": "“The Scattering of α & β Particles by Matter and the Structure of the Atom”",
+    "sub": "D"
+   },
+   {
+    "y": "N",
+    "a": "Erwin Schrödinger",
+    "t": "“Four Lectures of Wave Mechanics—First Lecture”",
+    "sub": "D"
+   },
+   {
+    "y": "N",
+    "a": "Wallace Stevens",
+    "t": "Poems",
+    "sub": "B"
+   },
+   {
+    "y": "N",
+    "a": "Joel Sussman",
+    "t": "Essays",
+    "sub": "DE"
+   },
+   {
+    "y": "N",
+    "a": "Walter Sutton",
+    "t": "Essays",
+    "sub": "DE"
+   },
+   {
+    "y": "N",
+    "a": "J. J. Thomson",
+    "t": "“Cathode Rays”",
+    "sub": "D"
+   },
+   {
+    "y": "N",
+    "a": "Leo Tolstoy",
+    "t": "War and Peace",
+    "sub": "B",
+    "w": [
+     "war-peace"
+    ],
+    "r": [
+     "anna-karenina",
+     "ivan-ilyich"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Paul Valéry",
+    "t": "Poems",
+    "sub": "BF"
+   },
+   {
+    "y": "N",
+    "a": "Johann Wolfgang von Goethe",
+    "t": "Faust",
+    "sub": "B",
+    "w": [
+     "faust"
+    ],
+    "r": [
+     "italian-journey"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Richard Wagner",
+    "t": "Tristan and Isolde",
+    "sub": "H"
+   },
+   {
+    "y": "N",
+    "a": "Booker T. Washington",
+    "t": "“Atlanta Exposition Address,” “Our New Citizen,” “Democracy and Education”",
+    "sub": "G"
+   },
+   {
+    "y": "N",
+    "a": "Virginia Woolf",
+    "t": "Mrs. Dalloway, To the Lighthouse, A Room of One’s Own",
+    "sub": "B",
+    "w": [
+     "woolf"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "James Watson & Francis Crick",
+    "t": "Essays",
+    "sub": "DE"
+   },
+   {
+    "y": "N",
+    "a": "William Wordsworth",
+    "t": "The Two-Part Prelude of 1799",
+    "sub": "H",
+    "w": [
+     "wordsworth"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "William Butler Yeats",
+    "t": "Poems",
+    "sub": "B",
+    "w": [
+     "yeats"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Hannah Arendt",
+    "t": "The Human Condition, The Origins of Totalitarianism",
+    "sub": "AG",
+    "x": 1,
+    "w": [
+     "arendt"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Albert Camus",
+    "t": "The Stranger",
+    "sub": "A",
+    "x": 1,
+    "w": [
+     "camus"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Madame de Sévigné",
+    "t": "Letters",
+    "sub": "BF",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "Marcel Duchamp",
+    "t": "Essays",
+    "sub": "F",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "Richard Feynman",
+    "t": "QED",
+    "sub": "DE",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "Gabriel García Márquez",
+    "t": "One Hundred Years of Solitude",
+    "sub": "B",
+    "x": 1,
+    "w": [
+     "solitude"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Edward Gibbon",
+    "t": "The History of the Decline and Fall of the Roman Empire",
+    "sub": "GC",
+    "x": 1,
+    "w": [
+     "gibbon"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "G. H. Hardy",
+    "t": "A Course of Pure Mathematics",
+    "sub": "FE",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "Henry James",
+    "t": "The Portrait of a Lady",
+    "sub": "B",
+    "x": 1,
+    "w": [
+     "portrait-lady"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Laozi",
+    "t": "Dao De Jing",
+    "sub": "A",
+    "x": 1,
+    "w": [
+     "zhuangzi"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Halldór Laxness",
+    "t": "Independent People",
+    "sub": "B",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "Konrad Lorenz",
+    "t": "Studies in Animal and Human Behavior",
+    "sub": "D",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "Jorge Luis Borges",
+    "t": "Ficciones",
+    "sub": "B",
+    "x": 1,
+    "w": [
+     "borges"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Ibn Mājah",
+    "t": "The Sunan",
+    "sub": "A",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "Édouard Manet",
+    "t": "Art",
+    "sub": "FH",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "Thomas Piketty",
+    "t": "Capital",
+    "sub": "G",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "Marcel Proust",
+    "t": "Remembrance of Things Past",
+    "sub": "B",
+    "x": 1,
+    "w": [
+     "proust"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Ranier Maria Rilke",
+    "t": "The Notebooks of Malte Laurids Brigge",
+    "sub": "A",
+    "x": 1,
+    "an": "Rainer Maria Rilke",
+    "r": [
+     "rilke"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Bertrand Russell",
+    "t": "An Introduction to Mathematical Philosophy",
+    "sub": "AE",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "William Shakespeare",
+    "t": "Measure for Measure",
+    "sub": "B",
+    "x": 1,
+    "r": [
+     "hamlet",
+     "lear",
+     "henriad",
+     "macbeth",
+     "othello",
+     "antony",
+     "comedies",
+     "tempest",
+     "sonnets"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Oswald Spengler",
+    "t": "The Decline of the West",
+    "sub": "G",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "Igor Stravinsky",
+    "t": "Music",
+    "sub": "H",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "Voltaire",
+    "t": "Candide",
+    "sub": "AF",
+    "x": 1,
+    "w": [
+     "candide"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Zhuangzi",
+    "t": "The Works of Zhuangzi",
+    "sub": "A",
+    "x": 1,
+    "w": [
+     "zhuangzi"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Virginia Woolf",
+    "t": "The Waves",
+    "sub": "B",
+    "x": 1,
+    "r": [
+     "woolf"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "James Joyce",
+    "t": "Finnegans Wake",
+    "sub": "B",
+    "x": 1,
+    "r": [
+     "ulysses",
+     "dubliners"
+    ]
+   },
+   {
+    "y": "N",
+    "a": "Kate Chopin",
+    "t": "The Awakening",
+    "sub": "B",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "Zora Neale Hurston",
+    "t": "Their Eyes Were Watching God",
+    "sub": "B",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "V.S. Naipaul",
+    "t": "A House for Mr. Biswas",
+    "sub": "B",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "William Gaddis",
+    "t": "The Recognitions",
+    "sub": "B",
+    "x": 1
+   },
+   {
+    "y": "N",
+    "a": "Neuroscience",
+    "t": "",
+    "sub": "DE",
+    "x": 1
+   }
+  ]
  }
 }

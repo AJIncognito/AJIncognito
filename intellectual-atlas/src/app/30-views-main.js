@@ -1,6 +1,6 @@
 /* ---------- shell, dialogs, shared widgets ---------- */
 const NAV = [['today', 'Today'], ['library', 'Library'], ['inquiries', 'Inquiries'], ['map', 'Connections'], ['notebook', 'Notebook'], ['plan', 'Portfolio'], ['companions', 'Companions'], ['about', 'About'], ['data', 'Data']];
-const PARENT = { work: 'library', inquiry: 'inquiries', review: 'notebook', path: 'plan', ai: 'companions', places: 'companions', reading: 'companions', welcome: 'today' };
+const PARENT = { work: 'library', inquiry: 'inquiries', review: 'notebook', path: 'plan', ai: 'companions', places: 'companions', reading: 'companions', welcome: 'today', stjohns: 'library' };
 const VIEWS = {};
 let current = { name: 'today', arg: '' };
 function parseHash() { const x = (location.hash || '#today').slice(1), i = x.indexOf('-'); return i < 0 ? { name: x || 'today', arg: '' } : { name: x.slice(0, i), arg: x.slice(i + 1) }; }
@@ -167,7 +167,7 @@ function slip(r) {
 }
 
 /* ---------- Library ---------- */
-const LF = { q: '', tier: '', tr: '', g: '', status: '', time: '', th: '', sort: 'chron' };
+const LF = { q: '', tier: '', tr: '', g: '', status: '', time: '', th: '', sj: '', sort: 'chron' };
 function matchWork(w) {
   if (LF.tier && !(w.tier === LF.tier || (LF.tier === 'gateway' && w.gw))) return false;
   if (LF.tr && w.tr !== LF.tr) return false;
@@ -175,19 +175,22 @@ function matchWork(w) {
   if (LF.th && !w.th.includes(LF.th)) return false;
   if (LF.status) { const s = statusOf(w.id); if (LF.status === 'any' ? s === 'none' : s !== LF.status) return false; }
   if (LF.time && mid(w) > +LF.time) return false;
+  if (LF.sj) { const its = SJ_OF[w.id] || []; if (!its.some(it => LF.sj === 'any' || it.y === LF.sj)) return false; }
   if (LF.q) { const hay = (w.a + ' ' + w.t + ' ' + w.why + ' ' + w.lang + ' ' + M.traditions[w.tr] + ' ' + M.genres[w.g] + ' ' + w.th.map(x => M.themes[x]).join(' ')).toLowerCase(); if (!LF.q.toLowerCase().split(/\s+/).every(t => hay.includes(t))) return false; }
   return true;
 }
 VIEWS.library = function () {
   const v = h('div', { class: 'stack' }, h('h1', { text: 'Library' }),
     P(D.works.length + ' reading units. A marks the ' + D.works.filter(w => w.tier === 'anchor').length + ' mastery anchors; G marks gateways. The categories describe how a work is best approached, not how great it is.', 'muted'));
+  v.append(h('p', { class: 'small sans' }, h('a', { href: '#stjohns', id: 'lnk-stjohns', text: "The St. John's College reading list, year by year" }), ' · ' + Object.keys(SJ_OF).length + ' works here are on it'));
   const sel = (key, label, opts) => h('label', { class: 'f' }, label, h('select', { id: 'lf-' + key, onchange: e => { LF[key] = e.target.value; draw(); } }, h('option', { value: '', text: 'All' }), opts.map(([k, t]) => h('option', { value: k, text: t, selected: LF[key] === k }))));
   const q = h('input', { type: 'search', id: 'lf-q', placeholder: 'Author, title, theme', value: LF.q, oninput: e => { LF.q = e.target.value; draw(); } });
   v.append(h('div', { class: 'row', style: 'align-items:flex-end' }, h('label', { class: 'f' }, 'Search', q),
     sel('tier', 'Approach', Object.keys(M.tiers).map(k => [k, M.tiers[k][0]])), sel('tr', 'Tradition', Object.entries(M.traditions)), sel('g', 'Genre', Object.entries(M.genres)), sel('th', 'Theme', Object.entries(M.themes)),
     sel('status', 'My record', [['any', 'Anything I have marked']].concat(STATUS.slice(1))), sel('time', 'Commitment', [['5', 'Up to 5 hours'], ['12', 'Up to 12 hours'], ['25', 'Up to 25 hours']]),
+    sel('sj', "St. John's list", [['any', 'On the list, any year']].concat(Object.entries(SJ.years))),
     h('label', { class: 'f' }, 'Order', h('select', { id: 'lf-sort', onchange: e => { LF.sort = e.target.value; draw(); } }, [['chron', 'Chronological'], ['author', 'Author'], ['short', 'Shortest first']].map(([k, t]) => h('option', { value: k, text: t, selected: LF.sort === k })))),
-    h('button', { type: 'button', class: 'quiet', text: 'Clear', onclick: () => { Object.assign(LF, { q: '', tier: '', tr: '', g: '', status: '', time: '', th: '' }); render(); } })));
+    h('button', { type: 'button', class: 'quiet', text: 'Clear', onclick: () => { Object.assign(LF, { q: '', tier: '', tr: '', g: '', status: '', time: '', th: '', sj: '' }); render(); } })));
   const extra = h('div'), list = h('div', { class: 'cat' }), count = h('div', { class: 'lab', 'aria-live': 'polite' });
   v.append(count, extra, list);
   function draw() {
@@ -253,6 +256,9 @@ VIEWS.work = function (id) {
   const pl = D.places.filter(p => p.works.includes(id));
   if (pl.length) row('Places and performances', h('ul', { class: 'plain' }, pl.map(p => h('li', { style: 'margin-bottom:.4rem' }, h('a', { href: '#places', text: p.place }), h('span', { class: 'muted small', text: ' · ' + p.city }), h('div', { class: 'small', text: p.adds })))));
   row('Further', w.next);
+  const sj = SJ_OF[id];
+  if (sj) row("St. John's College", h('p', { class: 'small' }, sj.map((it, i) => [i ? ' · ' : '', h('strong', { text: SJ.years[it.y] + (it.x ? ' (supplementary)' : '') }), ': ' + (it.t || sjName(it))])),
+    h('p', { class: 'small sans' }, h('a', { href: '#stjohns-' + sj[0].y, text: 'See that year of the list' })));
   const L = findLinks(w);
   row('Find it', h('p', { class: 'small sans' }, L.text.map((x, i) => [i ? ' · ' : '', ext(x)])), h('p', { class: 'small sans' }, 'Scholarship: ', L.scholarship.map((x, i) => [i ? ' · ' : '', ext(x)])),
     P('These are search links built from the author and title. They open other sites, which need a connection; nothing about you is sent beyond the search words.', 'small muted'));
@@ -323,3 +329,34 @@ function editReading(id, x) {
   modal(isNew ? 'Add a reading' : 'Edit reading', h('div', { class: 'stack' }, h('div', { class: 'row' }, L('Began', f.start), L('Finished (leave empty if in progress)', f.end)), L('Edition', f.edition), L('What you read', f.scope), L('Reflection', f.note),
     P('Approximate dates are fine. For a reading decades ago, the first of January of the year will do.', 'small muted')), acts);
 }
+
+/* ---------- the St. John's College list ---------- */
+const SJF = { show: 'all', x: true };
+VIEWS.stjohns = function (arg) {
+  const v = h('div', { class: 'stack' }, h('h1', { text: "St. John's College reading list" }),
+    P("The four-year seminar list as the college publishes it, kept here as a reference beside the atlas's own catalog. Where the atlas has a record for a reading, it is linked; where the atlas has the author but a different work, that is shown separately. Readings the atlas does not cover are listed as plain entries: many are short laboratory and mathematics texts, and some are music.", 'muted'),
+    h('p', { class: 'small sans' }, 'Source: ', h('a', { href: SJ.source, target: '_blank', rel: 'noopener noreferrer', text: 'sjc.edu' }), ', retrieved ' + SJ.retrieved + '. Spelling of a few names corrected; works as printed.'));
+  const yrs = Object.keys(SJ.years);
+  const only = arg && SJ.years[arg] ? arg : '';
+  const radio = (k, t) => h('button', { type: 'button', class: 'chip' + (SJF.show === k ? ' on' : ''), 'aria-pressed': SJF.show === k ? 'true' : 'false', 'data-sjf': k, text: t, onclick: () => { SJF.show = k; refresh(); } });
+  v.append(h('div', { class: 'row', style: 'align-items:center' },
+    h('div', { class: 'chips', role: 'group', 'aria-label': 'Show' }, radio('all', 'Everything'), radio('in', 'In the atlas'), radio('out', 'Not in the atlas')),
+    h('label', { class: 'small sans' }, h('input', { type: 'checkbox', id: 'sjf-x', checked: SJF.x, onchange: e => { SJF.x = e.target.checked; refresh(); } }), ' Include the supplementary blocks'),
+    h('span', { class: 'small sans' }, yrs.map((y, i) => [i ? ' · ' : '', h('a', { href: '#stjohns-' + y, text: SJ.years[y] })]), only ? [' · ', h('a', { href: '#stjohns', text: 'All years' })] : null)));
+  const keep = it => (SJF.x || !it.x) && (SJF.show === 'all' || (SJF.show === 'in' ? !!it.w : !it.w));
+  const sec = (y, sup) => {
+    const its = SJ.items.filter(it => it.y === y && !!it.x === sup && keep(it));
+    if (!its.length) return null;
+    return h('div', { class: 'cat', 'data-year': y }, h('div', { class: 'grp', text: SJ.years[y] + (sup ? ', supplementary (unlabeled on the college page)' : '') + ' · ' + its.length }),
+      its.map(it => h('div', { class: 'sjrow' },
+        h('div', null, h('span', { class: 'au', text: sjName(it) }), it.t ? h('span', { text: '  ' + it.t }) : null),
+        h('div', { class: 'small sans' },
+          it.w ? ['In the atlas: ', it.w.map((id, i) => [i ? ', ' : '', wlink(W[id])])] : h('span', { class: 'muted', text: 'Not in the atlas' }),
+          it.r ? [it.w ? ' · also by this author: ' : ' · the atlas has: ', it.r.map((id, i) => [i ? ', ' : '', wlink(W[id])])] : null,
+          h('span', { class: 'muted', text: ' · ' + it.sub.split('').map(c => SJ.subjects[c]).join(', ') })))));
+  };
+  let n = 0;
+  (only ? [only] : yrs).forEach(y => { [false, true].forEach(sup => { const s = sec(y, sup); if (s) { v.append(s); n++; } }); });
+  if (!n) v.append(P('Nothing matches.', 'muted'));
+  return v;
+};

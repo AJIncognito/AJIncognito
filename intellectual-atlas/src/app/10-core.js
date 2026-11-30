@@ -12,6 +12,11 @@ const UNLOCKS = {};
 EDGES.forEach(e => { if (e.type === 'inf' || e.type === 'prep') (UNLOCKS[e.from] = UNLOCKS[e.from] || []).push(e.to); });
 const CLUSTERS_OF = {};
 D.clusters.forEach(c => c.seq.forEach(s => (CLUSTERS_OF[s[0]] = CLUSTERS_OF[s[0]] || []).push(c.id)));
+// St. John's College list (src/data/85-stjohns.js): which items of the list each atlas work covers.
+const SJ = D.stjohns || { items: [], years: {}, subjects: {} };
+const SJ_OF = {};
+SJ.items.forEach(it => (it.w || []).forEach(id => (SJ_OF[id] = SJ_OF[id] || []).push(it)));
+const sjName = it => it.an || it.a;
 const CT = { inf: 'Direct influence or response', opp: 'Opposition', theme: 'Thematic resemblance', ctx: 'Historical context', prep: 'Useful to read first' };
 const STATUS = [['none', 'Not yet encountered'], ['sampled', 'Sampled'], ['studied', 'Studied years ago'], ['reading', 'Reading now'],
   ['read', 'Read once'], ['rereading', 'Rereading'], ['familiar', 'Deeply familiar'], ['aside', 'Set aside on purpose']];
