@@ -237,7 +237,7 @@ console.log('9-10. Persistence, export, import');
 console.log('11. Narrow screen');
 {
   const { ctx, page, errors } = await fresh({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 2 });
-  for (const hsh of ['today', 'library', 'work-commedia', 'inquiries', 'inquiry-justice', 'map-republic', 'notebook', 'review', 'plan', 'path-ninety', 'companions', 'ai-hamlet', 'places', 'reading', 'about', 'data', 'welcome', 'stjohns']) {
+  for (const hsh of ['today', 'library', 'work-commedia', 'inquiries', 'inquiry-justice', 'map-republic', 'notebook', 'review', 'plan', 'path-ninety', 'companions', 'ai-hamlet', 'places', 'reading', 'about', 'data', 'welcome', 'stjohns', 'lists', 'list-bloom', 'list-stjohns-N']) {
     await go(page, hsh);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(over <= 1, 'no sideways page scroll at 390px on #' + hsh, 'overflow ' + over + 'px');
@@ -281,36 +281,53 @@ console.log('12. Search, filters, links, navigation, every page');
   ok(errors.length === 0, 'no console errors', errors.join(' | ')); await ctx.close();
 }
 
-console.log("13. The St. John's College list");
+console.log("13. Other canons: St. John's and Bloom");
 {
   const { ctx, page, errors } = await fresh();
-  const sj = catalog.stjohns, linked = new Set(sj.items.flatMap(it => it.w || []));
-  ok(sj.items.length === 270 && Object.keys(sj.years).length === 4, 'the full list is in the catalog data (270 entries, four years)');
+  const L = Object.fromEntries(catalog.lists.map(l => [l.id, l]));
+  const sj = L.stjohns, bl = L.bloom, onList = l => new Set(l.items.flatMap(it => it.w || []));
+  ok(sj.items.length === 270 && Object.keys(sj.groups).length === 4, 'the full St. John\'s list is in the data (270 entries, four years)');
+  ok(bl.items.length === 859 && Object.keys(bl.groups).length === 4, 'the full Bloom appendix is in the data (859 entries, four ages)');
   await go(page, 'library');
-  await page.selectOption('#lf-sj', 'any');
-  ok(await page.locator('a.item').count() === linked.size, 'Library filter shows exactly the works on the list', String(await page.locator('a.item').count()) + ' vs ' + linked.size);
-  await page.selectOption('#lf-sj', 'F');
+  await page.selectOption('#lf-ref', 'stjohns');
+  ok(await page.locator('a.item').count() === onList(sj).size, 'Library filter shows exactly the works on the St. John\'s list', String(await page.locator('a.item').count()) + ' vs ' + onList(sj).size);
+  await page.selectOption('#lf-ref', 'stjohns:F');
   ok(await page.locator('a.item[href="#work-iliad"]').count() === 1 && await page.locator('a.item[href="#work-karamazov"]').count() === 0, 'a single year narrows the filter (Freshman: Iliad yes, Karamazov no)');
+  await page.selectOption('#lf-ref', 'bloom');
+  ok(await page.locator('a.item').count() === onList(bl).size && await page.locator('a.item[href="#work-kant-groundwork"]').count() === 0, 'the Bloom filter shows his list and leaves out the philosophy he excluded');
+  await page.selectOption('#lf-ref', 'bloom:D');
+  ok(await page.locator('a.item[href="#work-neruda"]').count() === 1 && await page.locator('a.item[href="#work-iliad"]').count() === 0, 'a single age narrows it (Chaotic Age: Neruda yes, Iliad no)');
+  await page.selectOption('#lf-ref', 'any');
+  ok(await page.locator('a.item').count() === new Set([...onList(sj), ...onList(bl)]).size, '"on any list" is the union of the lists');
   await page.click('text=Clear');
   ok(await page.locator('a.item').count() === catalog.works.length, 'Clear removes the list filter');
   await page.click('#lnk-stjohns'); await page.waitForTimeout(90);
-  ok((await page.locator('h1').innerText()).includes("St. John's"), 'the list page opens from the Library');
-  ok(await page.locator('.sjrow').count() === sj.items.length, 'every entry is shown');
-  ok(await page.locator('#nav a[aria-current="page"]').getAttribute('href') === '#library', 'the list page sits under Library in the navigation');
-  await page.click('button[data-sjf="out"]'); await page.waitForTimeout(60);
-  ok(await page.locator('.sjrow').count() === sj.items.filter(it => !it.w).length && await page.locator('.sjrow:has-text("Avogadro")').count() === 1, 'the "not in the atlas" view shows the uncovered readings');
-  await page.uncheck('#sjf-x'); await page.waitForTimeout(60);
-  ok(await page.locator('.sjrow').count() === sj.items.filter(it => !it.w && !it.x).length, 'supplementary blocks can be hidden');
-  await page.click('button[data-sjf="all"]'); await page.check('#sjf-x'); await go(page, 'stjohns-S');
-  ok(await page.locator('.cat[data-year]').evaluateAll(n => n.every(x => x.dataset.year === 'S')) && await page.locator('.sjrow').count() === sj.items.filter(it => it.y === 'S').length, 'a year can be shown alone');
+  ok((await page.locator('h1').innerText()).includes("St. John's"), 'the St. John\'s page opens from the Library');
+  ok(await page.locator('.refrow').count() === sj.items.length, 'every St. John\'s entry is shown');
+  ok(await page.locator('#nav a[aria-current="page"]').getAttribute('href') === '#library', 'list pages sit under Library in the navigation');
+  await page.click('button[data-lstf="out"]'); await page.waitForTimeout(60);
+  ok(await page.locator('.refrow').count() === sj.items.filter(it => !it.w).length && await page.locator('.refrow:has-text("Avogadro")').count() === 1, 'the "not in the atlas" view shows the uncovered readings');
+  await page.uncheck('#lstf-x'); await page.waitForTimeout(60);
+  ok(await page.locator('.refrow').count() === sj.items.filter(it => !it.w && !it.x).length, 'supplementary blocks can be hidden');
+  await page.click('button[data-lstf="all"]'); await page.check('#lstf-x'); await go(page, 'list-stjohns-S');
+  ok(await page.locator('.cat[data-group]').evaluateAll(n => n.every(x => x.dataset.group === 'S')) && await page.locator('.refrow').count() === sj.items.filter(it => it.g === 'S').length, 'a year can be shown alone');
+  await go(page, 'stjohns-F');
+  ok((await page.locator('h1').innerText()).includes("St. John's") && await page.locator('.refrow').count() === sj.items.filter(it => it.g === 'F').length, 'old #stjohns links still work');
+  await go(page, 'list-bloom-B');
+  ok(await page.locator('.refrow').count() === bl.items.filter(it => it.g === 'B').length && /england and scotland/i.test(await page.locator('main').innerText()), 'a Bloom age shows its entries under his regional headings');
+  ok(await page.locator('.refrow:has-text("Dante Gabriel Rossetti")').count() === 0 || await page.locator('.refrow:has-text("Rossetti") a[href="#work-commedia"]').count() === 0, 'Rossetti is not mistaken for Dante');
+  await go(page, 'lists');
+  ok(await page.locator('#lists-table tbody tr').count() === 2 && (await page.locator('main').innerText()).includes('appear on every list'), 'the comparison page lists both and counts agreement');
   await go(page, 'work-iliad');
   const t = await page.locator('main').innerText();
-  ok(/St\. John's College/i.test(t) && /Freshman/.test(t), 'a work page says where it falls on the list');
+  ok(await page.locator('[data-list="stjohns"]').count() === 1 && await page.locator('[data-list="bloom"]').count() === 1 && /Freshman/.test(t) && /Theocratic/.test(t), 'a work page says where it falls on each list');
   await go(page, 'work-hayek');
-  ok(!/St\. John's College/i.test(await page.locator('main').innerText()), 'works not on the list carry no St. John\'s note');
-  const bad = await page.evaluate(() => { location.hash = 'stjohns'; return Array.from(document.querySelectorAll('main a[href^="#work-"]')).filter(a => !a.textContent.trim()).length; });
-  ok(bad === 0, 'every atlas link on the list page resolves to a named work');
-  await shot(page, 'stjohns');
+  ok(await page.locator('[data-list]').count() === 0, 'works on no list carry no note');
+  await go(page, 'work-neruda');
+  ok((await page.locator('h1').innerText()).includes('Macchu Picchu') && await page.locator('[data-list="bloom"]').count() === 1, 'the new Neruda record exists and is tied to Bloom\'s entry');
+  const bad = await page.evaluate(async () => { const out = []; for (const h of ['list-stjohns', 'list-bloom']) { location.hash = h; await new Promise(r => setTimeout(r, 0)); out.push(...Array.from(document.querySelectorAll('main a[href^="#work-"]')).filter(a => !a.textContent.trim()).map(a => a.getAttribute('href'))); } return out; });
+  ok(bad.length === 0, 'every atlas link on both list pages resolves to a named work', bad.slice(0, 3).join(', '));
+  await go(page, 'list-bloom'); await shot(page, 'bloom');
   ok(errors.length === 0, 'no console errors', errors.join(' | ')); await ctx.close();
 }
 

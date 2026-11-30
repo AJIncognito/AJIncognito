@@ -1,6 +1,6 @@
 /* ---------- shell, dialogs, shared widgets ---------- */
 const NAV = [['today', 'Today'], ['library', 'Library'], ['inquiries', 'Inquiries'], ['map', 'Connections'], ['notebook', 'Notebook'], ['plan', 'Portfolio'], ['companions', 'Companions'], ['about', 'About'], ['data', 'Data']];
-const PARENT = { work: 'library', inquiry: 'inquiries', review: 'notebook', path: 'plan', ai: 'companions', places: 'companions', reading: 'companions', welcome: 'today', stjohns: 'library' };
+const PARENT = { work: 'library', inquiry: 'inquiries', review: 'notebook', path: 'plan', ai: 'companions', places: 'companions', reading: 'companions', welcome: 'today', stjohns: 'library', lists: 'library', list: 'library' };
 const VIEWS = {};
 let current = { name: 'today', arg: '' };
 function parseHash() { const x = (location.hash || '#today').slice(1), i = x.indexOf('-'); return i < 0 ? { name: x || 'today', arg: '' } : { name: x.slice(0, i), arg: x.slice(i + 1) }; }
@@ -167,7 +167,7 @@ function slip(r) {
 }
 
 /* ---------- Library ---------- */
-const LF = { q: '', tier: '', tr: '', g: '', status: '', time: '', th: '', sj: '', sort: 'chron' };
+const LF = { q: '', tier: '', tr: '', g: '', status: '', time: '', th: '', ref: '', sort: 'chron' };
 function matchWork(w) {
   if (LF.tier && !(w.tier === LF.tier || (LF.tier === 'gateway' && w.gw))) return false;
   if (LF.tr && w.tr !== LF.tr) return false;
@@ -175,22 +175,23 @@ function matchWork(w) {
   if (LF.th && !w.th.includes(LF.th)) return false;
   if (LF.status) { const s = statusOf(w.id); if (LF.status === 'any' ? s === 'none' : s !== LF.status) return false; }
   if (LF.time && mid(w) > +LF.time) return false;
-  if (LF.sj) { const its = SJ_OF[w.id] || []; if (!its.some(it => LF.sj === 'any' || it.y === LF.sj)) return false; }
+  if (LF.ref) { const [lid, g] = LF.ref.split(':'); if (!(LIST_OF[w.id] || []).some(x => (lid === 'any' || x.l.id === lid) && (!g || x.it.g === g))) return false; }
   if (LF.q) { const hay = (w.a + ' ' + w.t + ' ' + w.why + ' ' + w.lang + ' ' + M.traditions[w.tr] + ' ' + M.genres[w.g] + ' ' + w.th.map(x => M.themes[x]).join(' ')).toLowerCase(); if (!LF.q.toLowerCase().split(/\s+/).every(t => hay.includes(t))) return false; }
   return true;
 }
 VIEWS.library = function () {
   const v = h('div', { class: 'stack' }, h('h1', { text: 'Library' }),
     P(D.works.length + ' reading units. A marks the ' + D.works.filter(w => w.tier === 'anchor').length + ' mastery anchors; G marks gateways. The categories describe how a work is best approached, not how great it is.', 'muted'));
-  v.append(h('p', { class: 'small sans' }, h('a', { href: '#stjohns', id: 'lnk-stjohns', text: "The St. John's College reading list, year by year" }), ' · ' + Object.keys(SJ_OF).length + ' works here are on it'));
+  if (LISTS.length) v.append(h('p', { class: 'small sans' }, h('a', { href: '#lists', id: 'lnk-lists', text: 'Other canons, for comparison' }), ': ',
+    LISTS.map((l, i) => [i ? ' · ' : '', h('a', { href: '#list-' + l.id, id: 'lnk-' + l.id, text: l.short }), ' (' + worksOnList(l).size + ' works here)'])));
   const sel = (key, label, opts) => h('label', { class: 'f' }, label, h('select', { id: 'lf-' + key, onchange: e => { LF[key] = e.target.value; draw(); } }, h('option', { value: '', text: 'All' }), opts.map(([k, t]) => h('option', { value: k, text: t, selected: LF[key] === k }))));
   const q = h('input', { type: 'search', id: 'lf-q', placeholder: 'Author, title, theme', value: LF.q, oninput: e => { LF.q = e.target.value; draw(); } });
   v.append(h('div', { class: 'row', style: 'align-items:flex-end' }, h('label', { class: 'f' }, 'Search', q),
     sel('tier', 'Approach', Object.keys(M.tiers).map(k => [k, M.tiers[k][0]])), sel('tr', 'Tradition', Object.entries(M.traditions)), sel('g', 'Genre', Object.entries(M.genres)), sel('th', 'Theme', Object.entries(M.themes)),
     sel('status', 'My record', [['any', 'Anything I have marked']].concat(STATUS.slice(1))), sel('time', 'Commitment', [['5', 'Up to 5 hours'], ['12', 'Up to 12 hours'], ['25', 'Up to 25 hours']]),
-    sel('sj', "St. John's list", [['any', 'On the list, any year']].concat(Object.entries(SJ.years))),
+    LISTS.length ? sel('ref', 'On another canon', [['any', 'On any list']].concat(...LISTS.map(l => [[l.id, l.short + ', any ' + l.groupWord]].concat(Object.entries(l.groups).map(([g, t]) => [l.id + ':' + g, l.short + ': ' + t]))))) : null,
     h('label', { class: 'f' }, 'Order', h('select', { id: 'lf-sort', onchange: e => { LF.sort = e.target.value; draw(); } }, [['chron', 'Chronological'], ['author', 'Author'], ['short', 'Shortest first']].map(([k, t]) => h('option', { value: k, text: t, selected: LF.sort === k })))),
-    h('button', { type: 'button', class: 'quiet', text: 'Clear', onclick: () => { Object.assign(LF, { q: '', tier: '', tr: '', g: '', status: '', time: '', th: '', sj: '' }); render(); } })));
+    h('button', { type: 'button', class: 'quiet', text: 'Clear', onclick: () => { Object.assign(LF, { q: '', tier: '', tr: '', g: '', status: '', time: '', th: '', ref: '' }); render(); } })));
   const extra = h('div'), list = h('div', { class: 'cat' }), count = h('div', { class: 'lab', 'aria-live': 'polite' });
   v.append(count, extra, list);
   function draw() {
@@ -256,9 +257,10 @@ VIEWS.work = function (id) {
   const pl = D.places.filter(p => p.works.includes(id));
   if (pl.length) row('Places and performances', h('ul', { class: 'plain' }, pl.map(p => h('li', { style: 'margin-bottom:.4rem' }, h('a', { href: '#places', text: p.place }), h('span', { class: 'muted small', text: ' · ' + p.city }), h('div', { class: 'small', text: p.adds })))));
   row('Further', w.next);
-  const sj = SJ_OF[id];
-  if (sj) row("St. John's College", h('p', { class: 'small' }, sj.map((it, i) => [i ? ' · ' : '', h('strong', { text: SJ.years[it.y] + (it.x ? ' (supplementary)' : '') }), ': ' + (it.t || sjName(it))])),
-    h('p', { class: 'small sans' }, h('a', { href: '#stjohns-' + sj[0].y, text: 'See that year of the list' })));
+  const refs = LIST_OF[id];
+  if (refs) row('Other canons', LISTS.filter(l => refs.some(x => x.l === l)).map(l => { const its = refs.filter(x => x.l === l).map(x => x.it);
+    return h('p', { class: 'small', 'data-list': l.id }, h('strong', { text: l.short }), ' · ', its.map((it, i) => [i ? '; ' : '', l.groups[it.g] + (it.x ? ' (' + (l.supShort || 'secondary') + ')' : '') + ': ' + (it.t || itemName(it))]),
+      ' ', h('a', { class: 'sans', href: '#list-' + l.id + '-' + its[0].g, text: 'see the list' })); }));
   const L = findLinks(w);
   row('Find it', h('p', { class: 'small sans' }, L.text.map((x, i) => [i ? ' · ' : '', ext(x)])), h('p', { class: 'small sans' }, 'Scholarship: ', L.scholarship.map((x, i) => [i ? ' · ' : '', ext(x)])),
     P('These are search links built from the author and title. They open other sites, which need a connection; nothing about you is sent beyond the search words.', 'small muted'));
@@ -330,33 +332,52 @@ function editReading(id, x) {
     P('Approximate dates are fine. For a reading decades ago, the first of January of the year will do.', 'small muted')), acts);
 }
 
-/* ---------- the St. John's College list ---------- */
-const SJF = { show: 'all', x: true };
-VIEWS.stjohns = function (arg) {
-  const v = h('div', { class: 'stack' }, h('h1', { text: "St. John's College reading list" }),
-    P("The four-year seminar list as the college publishes it, kept here as a reference beside the atlas's own catalog. Where the atlas has a record for a reading, it is linked; where the atlas has the author but a different work, that is shown separately. Readings the atlas does not cover are listed as plain entries: many are short laboratory and mathematics texts, and some are music.", 'muted'),
-    h('p', { class: 'small sans' }, 'Source: ', h('a', { href: SJ.source, target: '_blank', rel: 'noopener noreferrer', text: 'sjc.edu' }), ', retrieved ' + SJ.retrieved + '. Spelling of a few names corrected; works as printed.'));
-  const yrs = Object.keys(SJ.years);
-  const only = arg && SJ.years[arg] ? arg : '';
-  const radio = (k, t) => h('button', { type: 'button', class: 'chip' + (SJF.show === k ? ' on' : ''), 'aria-pressed': SJF.show === k ? 'true' : 'false', 'data-sjf': k, text: t, onclick: () => { SJF.show = k; refresh(); } });
+/* ---------- other canons: reference lists kept beside the catalog ---------- */
+const LSTF = { show: 'all', x: true };
+VIEWS.lists = function () {
+  const v = h('div', { class: 'stack' }, h('div', { class: 'eyebrow', text: 'Library' }), h('h1', { text: 'Other canons' }),
+    P('Lists made by others, kept beside the atlas for comparison and never merged into its catalog. Each list is shown as its source prints it, with every entry linked to the atlas records that cover it. Where they agree is reassuring; where they disagree is usually more interesting.', 'lede'));
+  const tb = h('tbody');
+  LISTS.forEach(l => { const ws_ = worksOnList(l); tb.append(h('tr', null, h('td', null, h('a', { href: '#list-' + l.id, text: l.title })), h('td', { class: 'num', text: String(l.items.length) }),
+    h('td', { class: 'num', text: String(l.items.filter(it => it.w).length) }), h('td', { class: 'num', text: ws_.size + ' of ' + D.works.length }))); });
+  v.append(h('div', { class: 'scroll' }, h('table', { class: 't', id: 'lists-table' }, h('thead', null, h('tr', null, ['List', 'Entries', 'Entries the atlas covers', 'Atlas works on it'].map(t => h('th', { text: t })))), tb)));
+  if (LISTS.length > 1) {
+    const all = D.works.filter(w => LISTS.every(l => (LIST_OF[w.id] || []).some(x => x.l === l))), none = D.works.filter(w => !LIST_OF[w.id]);
+    v.append(h('h2', { text: 'Agreement and disagreement' }),
+      h('p', null, all.length + ' atlas works appear on every list. ', h('a', { href: '#library', onclick: () => { Object.assign(LF, { ref: '', q: '' }); }, text: 'Filter the Library' }), ' by list to see any one.'),
+      h('details', { id: 'lists-none' }, h('summary', { text: none.length + ' atlas works are on none of these lists' }), P('Mostly philosophy, political thought, history, the comparative shelf and recent books. A literary canon such as Bloom\'s leaves out most of the first three on principle.', 'small muted'),
+        h('p', { class: 'small' }, none.map((w, i) => [i ? ' · ' : '', wlink(w)]))));
+  }
+  return v;
+};
+VIEWS.list = function (arg) {
+  const i = arg.indexOf('-'), lid = i < 0 ? arg : arg.slice(0, i), l = LIST[lid]; if (!l) return notFound();
+  const only = i >= 0 && l.groups[arg.slice(i + 1)] ? arg.slice(i + 1) : '';
+  const hasX = l.items.some(it => it.x);
+  const v = h('div', { class: 'stack' }, h('div', { class: 'eyebrow' }, h('a', { href: '#lists', text: 'Other canons' })), h('h1', { text: l.title }), P(l.intro, 'muted'),
+    h('p', { class: 'small sans' }, 'Source: ', h('a', { href: l.source, target: '_blank', rel: 'noopener noreferrer', text: l.sourceName || l.source }), ', retrieved ' + l.retrieved + '. Entries as printed; a few misspelled names corrected.'));
+  const radio = (k, t) => h('button', { type: 'button', class: 'chip' + (LSTF.show === k ? ' on' : ''), 'aria-pressed': LSTF.show === k ? 'true' : 'false', 'data-lstf': k, text: t, onclick: () => { LSTF.show = k; refresh(); } });
+  const gs = Object.keys(l.groups);
   v.append(h('div', { class: 'row', style: 'align-items:center' },
     h('div', { class: 'chips', role: 'group', 'aria-label': 'Show' }, radio('all', 'Everything'), radio('in', 'In the atlas'), radio('out', 'Not in the atlas')),
-    h('label', { class: 'small sans' }, h('input', { type: 'checkbox', id: 'sjf-x', checked: SJF.x, onchange: e => { SJF.x = e.target.checked; refresh(); } }), ' Include the supplementary blocks'),
-    h('span', { class: 'small sans' }, yrs.map((y, i) => [i ? ' · ' : '', h('a', { href: '#stjohns-' + y, text: SJ.years[y] })]), only ? [' · ', h('a', { href: '#stjohns', text: 'All years' })] : null)));
-  const keep = it => (SJF.x || !it.x) && (SJF.show === 'all' || (SJF.show === 'in' ? !!it.w : !it.w));
-  const sec = (y, sup) => {
-    const its = SJ.items.filter(it => it.y === y && !!it.x === sup && keep(it));
-    if (!its.length) return null;
-    return h('div', { class: 'cat', 'data-year': y }, h('div', { class: 'grp', text: SJ.years[y] + (sup ? ', supplementary (unlabeled on the college page)' : '') + ' · ' + its.length }),
-      its.map(it => h('div', { class: 'sjrow' },
-        h('div', null, h('span', { class: 'au', text: sjName(it) }), it.t ? h('span', { text: '  ' + it.t }) : null),
-        h('div', { class: 'small sans' },
-          it.w ? ['In the atlas: ', it.w.map((id, i) => [i ? ', ' : '', wlink(W[id])])] : h('span', { class: 'muted', text: 'Not in the atlas' }),
-          it.r ? [it.w ? ' · also by this author: ' : ' · the atlas has: ', it.r.map((id, i) => [i ? ', ' : '', wlink(W[id])])] : null,
-          h('span', { class: 'muted', text: ' · ' + it.sub.split('').map(c => SJ.subjects[c]).join(', ') })))));
-  };
+    hasX ? h('label', { class: 'small sans' }, h('input', { type: 'checkbox', id: 'lstf-x', checked: LSTF.x, onchange: e => { LSTF.x = e.target.checked; refresh(); } }), ' Include the ' + (l.supShort || 'secondary') + ' blocks') : null,
+    h('span', { class: 'small sans' }, gs.map((g, k) => [k ? ' · ' : '', h('a', { href: '#list-' + l.id + '-' + g, text: l.groups[g] })]), only ? [' · ', h('a', { href: '#list-' + l.id, text: 'All' })] : null)));
+  const keep = it => (LSTF.x || !it.x) && (LSTF.show === 'all' || (LSTF.show === 'in' ? !!it.w : !it.w));
+  const rowOf = it => h('div', { class: 'refrow' },
+    h('div', null, h('span', { class: 'au', text: itemName(it) }), it.t ? h('span', { text: '  ' + it.t }) : null),
+    h('div', { class: 'small sans' },
+      it.w ? ['In the atlas: ', it.w.map((id, k) => [k ? ', ' : '', wlink(W[id])])] : h('span', { class: 'muted', text: 'Not in the atlas' }),
+      it.r ? [it.w ? ' · also by this author: ' : ' · the atlas has: ', it.r.map((id, k) => [k ? ', ' : '', wlink(W[id])])] : null,
+      it.sub && l.subjects ? h('span', { class: 'muted', text: ' · ' + it.sub.split('').map(c => l.subjects[c]).join(', ') }) : null));
   let n = 0;
-  (only ? [only] : yrs).forEach(y => { [false, true].forEach(sup => { const s = sec(y, sup); if (s) { v.append(s); n++; } }); });
+  (only ? [only] : gs).forEach(g => [false, true].forEach(sup => {
+    const its = l.items.filter(it => it.g === g && !!it.x === sup && keep(it)); if (!its.length) return; n++;
+    const box = h('div', { class: 'cat', 'data-group': g }, h('div', { class: 'grp', text: l.groups[g] + (sup ? ', ' + (l.supLabel || 'secondary') : '') + ' · ' + its.length }));
+    let sec = null;
+    its.forEach(it => { if (it.sec && it.sec !== sec) { sec = it.sec; box.append(h('div', { class: 'lab', style: 'margin-top:.8rem', text: sec })); } box.append(rowOf(it)); });
+    v.append(box);
+  }));
   if (!n) v.append(P('Nothing matches.', 'muted'));
   return v;
 };
+VIEWS.stjohns = arg => VIEWS.list('stjohns' + (arg ? '-' + arg : ''));

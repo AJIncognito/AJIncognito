@@ -12,11 +12,13 @@ const UNLOCKS = {};
 EDGES.forEach(e => { if (e.type === 'inf' || e.type === 'prep') (UNLOCKS[e.from] = UNLOCKS[e.from] || []).push(e.to); });
 const CLUSTERS_OF = {};
 D.clusters.forEach(c => c.seq.forEach(s => (CLUSTERS_OF[s[0]] = CLUSTERS_OF[s[0]] || []).push(c.id)));
-// St. John's College list (src/data/85-stjohns.js): which items of the list each atlas work covers.
-const SJ = D.stjohns || { items: [], years: {}, subjects: {} };
-const SJ_OF = {};
-SJ.items.forEach(it => (it.w || []).forEach(id => (SJ_OF[id] = SJ_OF[id] || []).push(it)));
-const sjName = it => it.an || it.a;
+// Reference lists (src/data/85-*.js and later): for each atlas work, the list items it covers.
+const LISTS = D.lists || [];
+const LIST = Object.fromEntries(LISTS.map(l => [l.id, l]));
+const LIST_OF = {};
+LISTS.forEach(l => l.items.forEach(it => (it.w || []).forEach(id => (LIST_OF[id] = LIST_OF[id] || []).push({ l, it }))));
+const itemName = it => it.an || it.a;
+const worksOnList = l => new Set(l.items.flatMap(it => it.w || []));
 const CT = { inf: 'Direct influence or response', opp: 'Opposition', theme: 'Thematic resemblance', ctx: 'Historical context', prep: 'Useful to read first' };
 const STATUS = [['none', 'Not yet encountered'], ['sampled', 'Sampled'], ['studied', 'Studied years ago'], ['reading', 'Reading now'],
   ['read', 'Read once'], ['rereading', 'Rereading'], ['familiar', 'Deeply familiar'], ['aside', 'Set aside on purpose']];

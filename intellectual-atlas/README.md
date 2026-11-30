@@ -14,7 +14,7 @@ It takes aesthetic power and rereading from Bloom, the author's-question discipl
 
 | | |
 |---|---|
-| Catalog | 223 reading units: 24 mastery anchors with full records, 18 gateways (plus 29 more works flagged as gateways), 90 essential encounters, 34 selective readings, 57 exploratory |
+| Catalog | 224 reading units: 24 mastery anchors with full records, 18 gateways (plus 29 more works flagged as gateways), 91 essential encounters, 34 selective readings, 57 exploratory |
 | Each record | why it matters, why the text itself, editions and translations, hours, kind of difficulty, what to read, background, interpretive questions, typed connections, further directions, library and scholarship links |
 | Mastery records | before / during (a reading map) / after (open problems), contrasting critics, places and performances, what it unlocks, reasons to return |
 | Inquiries | 25 curated question-clusters with ordered encounters, the disagreement stated, three entry points, scholarship, a synthesis prompt; plus your own, which you can build, reorder, combine and adapt |
@@ -22,7 +22,7 @@ It takes aesthetic power and rereading from Bloom, the author's-question discipl
 | Suggestions | five slots (next, return, tangent, counterpoint, unexpected), each with reasons in words, alternatives, and dismiss / defer / replace |
 | Notebook | quick capture, eleven kinds of note, tags, links to works and inquiries, an open-question inbox, promotion of a question to an inquiry, a periodic review |
 | Portfolio | adjustable proportions, a realistic week with slack, nine starting pathways and one generated from your profile |
-| St. John's list | the college's full four-year reading list (270 entries) as a reference layer: a Library filter by year, a note on each work page, and a year-by-year page showing what the atlas covers, where it has the author but another work, and what it leaves out |
+| Other canons | reference lists kept beside the catalog, never merged into it: the St. John's College four-year list (270 entries) and the appendix to Bloom's *The Western Canon* (859 entries in four ages). Each has a Library filter by list and by year or age, a note on each work page, and a page showing what the atlas covers, where it has the author but another work, and what it leaves out. An overview page counts agreement between the lists |
 | Companions | an AI prompt builder with eleven roles and fixed ground rules; 39 places and performances (Italy first); genre-specific reading guides |
 | Data | versioned JSON export and import (merge or replace), Markdown notebook export, one automatic backup, validation of imported files |
 
@@ -53,7 +53,7 @@ Fixed rules run in the browser. There is no language model. Unread works are ord
 
 Selection criteria, the reasoning behind the five categories, the comparative shelf, notable absences and known biases are set out in the app under About, with a bibliography that separates what each source documents from what the atlas extrapolates.
 
-**What was and was not verified.** The catalog was written from the compiler's knowledge without a research library. During the build a few web searches were run; the network could not reach the Stanford Encyclopedia or the Columbia reading list. The St. John's list was later taken from the college's page (retrieved 30 November 2026) and is kept verbatim apart from a few corrected name spellings; its links to atlas works were matched by hand. Consequently:
+**What was and was not verified.** The catalog was written from the compiler's knowledge without a research library. During the build a few web searches were run; the network could not reach the Stanford Encyclopedia or the Columbia reading list. Two reference lists were added afterwards: St. John's, from the college's page (retrieved 30 November 2026), and Bloom's appendix, from Robert Teeter's web transcription. Both are kept as printed apart from a few corrected name spellings. Links from list entries to atlas works were matched automatically and then checked by hand. Bloom's transcription omits Freud, probably a copying slip. Comparing against St. John's caught one false claim in the catalog, that Ghazali is on its list, which has been removed. Consequently:
 
 - Edition and translation notes reflect knowledge to mid-2026 and should be checked in a catalogue before buying. Two were confirmed (the 2024 Princeton *Capital*; the *Magic Mountain* retranslation announced for 2027). Two are flagged in their entries as unverified (a 2024 Maimonides translation; the extent of the new Oxford Proust).
 - Stanford Encyclopedia addresses were written from memory and not tested; each entry also carries a site-search link.
@@ -63,7 +63,7 @@ Selection criteria, the reasoning behind the five categories, the comparative sh
 
 ## Quality assurance
 
-`node tests/scenarios.mjs` drives the built file in headless Chromium: 119 checks, all passing at the time of commit.
+`node tests/scenarios.mjs` drives the built file in headless Chromium: 131 checks, all passing at the time of commit.
 
 | Scenario | Checked |
 |---|---|
@@ -77,7 +77,7 @@ Selection criteria, the reasoning behind the five categories, the comparative sh
 | Preferences | interests and difficulty appetite change the suggestion |
 | Persistence and data | reload; JSON and Markdown export; reset; import; re-import without duplication; merge keeps newer notes; non-exports refused; script and markup in an import are inert; automatic backup; corrupted storage reported and set aside |
 | Narrow screen | no sideways page scroll at 390 px on 17 views |
-| St. John's list | complete in the data; Library filter matches the linked works and narrows by year; list page opens from the Library, filters to uncovered readings, hides supplementary blocks, shows one year; work pages carry the note only when on the list |
+| Other canons | both lists complete in the data; Library filter matches each list's linked works, narrows by year or age, and "any list" is their union; list pages open from the Library, filter to uncovered readings, hide supplementary blocks, show one group, show Bloom's regional headings; old `#stjohns` links still work; work pages carry a note per list only when on it; Rossetti is not matched to Dante; the Neruda record is linked |
 | Search, filters, links | search, combined filters, every work, inquiry, pathway and map page renders, every internal link resolves, external links are https |
 
 A content audit was done by reading: references to book, chapter and line numbers, dates and critics were re-examined, two unverifiable claims were softened, and thirteen under-connected works were added to inquiries.
@@ -96,7 +96,7 @@ A content audit was done by reading: references to book, chapter and line number
 
 ```
 src/data/   content only: works by period, inquiries, pathways, places, guides, about text,
-            and 85-stjohns.js, the St. John's College list mapped to atlas work ids
+            and 85-stjohns.js, 86-bloom.js: reference lists in one shared format (see 00-init.js)
 src/app/    logic: state and storage, recommendations, views
 src/style.css, src/body.html
 build.mjs   validates every cross-reference, then writes dist/
@@ -104,4 +104,4 @@ tests/      browser scenarios
 dist/       intellectual-atlas.html (the app), catalog.json (the content as data)
 ```
 
-`node build.mjs` fails with a list if any work, connection, inquiry, pathway or place refers to an id that does not exist, or a record lacks a required field. The record format is documented at the top of `src/data/00-init.js`. To add a work, append an object to the relevant data file and rebuild. If the new work covers a St. John's reading, add its id to that item's `w` list in `85-stjohns.js` (or `r` for another work by the same author); the build checks those ids too. User state carries `schema: 1`; a future change should bump it and add a migration in `clean()` in `src/app/10-core.js`, which already rebuilds imported state field by field.
+`node build.mjs` fails with a list if any work, connection, inquiry, pathway or place refers to an id that does not exist, or a record lacks a required field. The record format is documented at the top of `src/data/00-init.js`. To add a work, append an object to the relevant data file and rebuild. If the new work covers an entry on a reference list, add its id to that item's `w` list (or `r` for another work by the same author); the build checks those ids too. To add a list (Columbia, say), write a new `src/data/87-*.js` that pushes one object in the format documented in `00-init.js`; the Library filter, list page, work-page notes and overview pick it up without code changes. User state carries `schema: 1`; a future change should bump it and add a migration in `clean()` in `src/app/10-core.js`, which already rebuilds imported state field by field.

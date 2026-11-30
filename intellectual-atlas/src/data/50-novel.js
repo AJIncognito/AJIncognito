@@ -244,7 +244,7 @@ ed:"The New Penguin Ibsen (general editor Tore Rem). Rolf Fjelde's Complete Majo
 scope:"All three. Add Ghosts and The Master Builder.",
 bg:"The nineteenth-century 'well-made play', which he detonates.",
 q:["Is Gregers Werle in The Wild Duck a truth-teller or a destroyer?","What does Hedda want?"],
-next:"Shaw's The Quintessence of Ibsenism; Chekhov; Toril Moi's Henrik Ibsen and the Birth of Modernism.",
+next:"Peer Gynt, the verse drama Bloom puts at the centre of his chapter on Ibsen in The Western Canon; Shaw's The Quintessence of Ibsenism; Chekhov; Toril Moi's Henrik Ibsen and the Birth of Modernism.",
 conn:[["theban","inf","Retrospective plots in which the past is uncovered, on the model of Oedipus."],["bovary","theme","Women trapped in a provincial marriage."]]},
 
 {id:"chekhov",a:"Anton Chekhov",t:"Stories and plays",lang:"Russian",date:"1886–1904",y:1899,g:"novel",tr:"novel",tier:"encounter",th:["love","society","death","self"],hrs:[8,15],d:2,
