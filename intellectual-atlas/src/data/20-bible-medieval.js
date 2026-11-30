@@ -399,7 +399,7 @@ conn:[["genesis","inf","Retells the stories of Adam, Noah, Abraham and Joseph."]
 {id:"ghazali",a:"al-Ghazali",t:"Deliverance from Error",lang:"Arabic",date:"c. 1108",y:1108,g:"memoir",tr:"comparative",tier:"exploratory",th:["faith","knowledge","self"],hrs:[2,3],d:2,
 dn:"Brief and lucid. The sects he surveys need a note.",
 why:"The intellectual autobiography of Islam's most influential theologian: a crisis of radical doubt, a breakdown, and a recovery through Sufi practice. It anticipates Descartes' method of doubt by five centuries and ends somewhere very different.",
-orig:"On the St. John's College reading list for good reason: it is short, personal and philosophically acute.",
+orig:"It is short, personal and philosophically acute, and it shows the argument from doubt being lived rather than staged.",
 ed:"R. J. McCarthy (Fons Vitae). W. Montgomery Watt, The Faith and Practice of al-Ghazali.",
 scope:"Complete.",
 bg:"Avicenna and the Islamic philosophers he criticized in The Incoherence of the Philosophers.",
