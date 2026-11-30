@@ -281,7 +281,7 @@ console.log('12. Search, filters, links, navigation, every page');
   ok(errors.length === 0, 'no console errors', errors.join(' | ')); await ctx.close();
 }
 
-console.log("13. Other canons: St. John's, Bloom, Columbia");
+console.log("13. Other canons: St. John's, Bloom, Columbia Lit Hum and CC");
 {
   const { ctx, page, errors } = await fresh();
   const L = Object.fromEntries(catalog.lists.map(l => [l.id, l]));
@@ -317,7 +317,15 @@ console.log("13. Other canons: St. John's, Bloom, Columbia");
   ok(await page.locator('.refrow').count() === bl.items.filter(it => it.g === 'B').length && /england and scotland/i.test(await page.locator('main').innerText()), 'a Bloom age shows its entries under his regional headings');
   ok(await page.locator('.refrow:has-text("Dante Gabriel Rossetti")').count() === 0 || await page.locator('.refrow:has-text("Rossetti") a[href="#work-commedia"]').count() === 0, 'Rossetti is not mistaken for Dante');
   await go(page, 'lists');
-  ok(await page.locator('#lists-table tbody tr').count() === 3 && (await page.locator('main').innerText()).includes('appear on every list'), 'the comparison page lists all three and counts agreement');
+  ok(await page.locator('#lists-table tbody tr').count() === 4 && (await page.locator('main').innerText()).includes('appear on every list'), 'the comparison page lists all four and counts agreement');
+  const cc = L.columbiacc;
+  ok(cc.items.length === 70 && cc.items.filter(it => it.g === 'F').length === 32 && cc.items.filter(it => it.x).length === 35, 'Columbia CC: all 70 readings, 32 in the fall, 35 starred');
+  await go(page, 'list-columbiacc-S');
+  ok(await page.locator('.refrow').count() === 38 && /climate and futures/i.test(await page.locator('main').innerText()), 'the spring semester shows under its unit headings');
+  await page.uncheck('#lstf-x'); await page.waitForTimeout(60);
+  ok(await page.locator('.refrow').count() === cc.items.filter(it => it.g === 'S' && !it.x).length, 'starred readings can be hidden'); await page.check('#lstf-x');
+  await go(page, 'work-ibn-khaldun');
+  ok(await page.locator('[data-list="columbiacc"]').count() === 1, 'a comparative-shelf work now shows its Columbia CC entry');
   const co = L.columbia;
   ok(co.items.length === 171 && co.items.filter(it => it.g !== 'I').length === 152, 'Columbia: all 152 assigned works plus the 19 instructor\'s-choice examples');
   await go(page, 'list-columbia-C');

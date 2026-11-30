@@ -16039,8 +16039,9 @@
     "Erich Auerbach, Mimesis (1946). Source for the method of reading a short passage closely as a way into a whole work and period.",
     "Ernst Robert Curtius, European Literature and the Latin Middle Ages (1948). Source for the continuity of topoi across the tradition, which informs the connection map.",
     "Isaiah Berlin, The Crooked Timber of Humanity (1990); The Proper Study of Mankind (1997). Source for value pluralism: the clusters state competing positions and do not resolve them.",
-    "St. John's College, the published reading list by class year (sjc.edu/academic-programs/undergraduate/great-books-reading-list, retrieved 30 November 2026). All 24 mastery anchors are by authors on that list, 20 of them as named core readings. The atlas departs from it deliberately in leaving out most of the laboratory, mathematics and music readings. Columbia's Contemporary Civilization list has not been compared.",
+    "St. John's College, the published reading list by class year (sjc.edu/academic-programs/undergraduate/great-books-reading-list, retrieved 30 November 2026). All 24 mastery anchors are by authors on that list, 20 of them as named core readings. The atlas departs from it deliberately in leaving out most of the laboratory, mathematics and music readings. Columbia's Contemporary Civilization list is compared separately.",
     "Columbia College, Literature Humanities: every text assigned since 1937, with years (college.columbia.edu/node/30418, supplied 30 November 2026), compared in full. Lit Hum is the literary half of the Core, so the absence of Hobbes, Locke, Kant and Marx from it says nothing about Columbia's view of them.",
+    "Columbia College, Contemporary Civilization: the current one-year reading list (Columbia College course page; text supplied 30 November 2026), compared in full. It adds no new agreements on works the atlas lacks, so no records were added for it; it is the only list that includes Freud, Ghazali, Ibn Khaldun, Ibn Tufayl, Luther, Wollstonecraft, Fanon and King's Letter.",
     "Harold Bloom, The Western Canon (1994), Appendix, in Robert Teeter's web transcription (sonic.net/~rteeter/grtbloom.html), compared in full. Bloom's list is literary by design, so the atlas's philosophy, political thought and history are mostly absent from it. All twenty-six authors to whom Bloom gave chapters now have atlas records; Neruda was added for this reason. The transcription omits Freud, which is probably a copying slip.",
     "Nicholas Cepeda et al., 'Distributed Practice in Verbal Recall Tasks', Psychological Bulletin 132 (2006). Spacing; basis for the widening revisit intervals.",
     "John Dunlosky et al., 'Improving Students' Learning with Effective Learning Techniques', Psychological Science in the Public Interest 14 (2013). Ranks practice testing and distributed practice highest; finds rereading and highlighting weak for retention. The atlas therefore distinguishes rereading for understanding and pleasure, which it encourages, from rereading as a memorization tactic.",
@@ -16229,7 +16230,7 @@
      "Five overlapping categories describe how a work is best approached. They are not a ranking of greatness. Mastery anchors (24) are works that repay years of return and have a full record: orientation, a reading map, open problems, contrasting critics, places and performances, what the work unlocks, and what later readings reveal. Gateways make many other things intelligible. Essential encounters deserve a serious complete reading. Selective readings are large works for which chosen passages are an honest first meeting. Exploratory works become valuable when an interest calls for them. The choice of anchors is an editorial judgment about what rewards rereading across kinds of writing; another editor could defend a different two dozen.",
      "The Western canon is kept as a recognizable tradition, running from Greece, Rome and the Bible to the twentieth century. A separate shelf holds comparative works and interlocutors: texts that shaped that tradition from outside or alongside it (the Qur'an, Ghazali, Averroes, Maimonides, Ibn Khaldun, the Byzantine historians), replies to it (Achebe, Fanon), and independent achievements that test its assumptions (the Analects, Zhuangzi, the Gita, Genji, Gilgamesh). They are not presented as Western, and the shelf is a set of doorways, not a survey of other traditions.",
      "Notable absences, and why. Science and mathematics are thin: Euclid, Galileo, Bacon, Darwin, Kuhn and Turing stand for a tradition that cannot be read in the original by most people past a certain date; Newton, Maxwell and Einstein are missing for that reason. Music and visual art appear only as companions. Among writers left out for space and not for merit: Xenophon, Catullus, Juvenal, Ariosto, Tasso, Camões, Marlowe, Calvin at length, Leibniz, Sterne, Schiller, Hölderlin, Byron, Shelley, Gogol, Thackeray, Hardy, Zola, Wharton, Musil, Bulgakov, Akhmatova, Mandelstam, Celan, Frost, Bellow, Naipaul, and living authors generally. Twentieth-century philosophy is represented selectively and analytic philosophy barely. The post-1960 choices are the least settled; time has not yet done its sorting.",
-     "Three other canons are kept beside the catalog for comparison (Library, Other canons): the St. John's College reading list, the appendix to Bloom's The Western Canon, and every text assigned in Columbia's Literature Humanities since 1937. Eleven works were added because at least two of these lists agree on them and the atlas had a real gap: Neruda, Wolfram's Parzival, The Princess of Clèves, Sor Juana, Tom Jones, Rimbaud, Hurston, O'Connor, Stevens and Bishop, Césaire and Omeros; Marvell joined the record for Donne and Herbert. The lists did not change the atlas's criteria. Most of their science, music and twentieth-century prophecy stays out on purpose.",
+     "Four other canons are kept beside the catalog for comparison (Library, Other canons): the St. John's College reading list, the appendix to Bloom's The Western Canon, every text assigned in Columbia's Literature Humanities since 1937, and Columbia's current Contemporary Civilization list. Eleven works were added because at least two of these lists agree on them and the atlas had a real gap: Neruda, Wolfram's Parzival, The Princess of Clèves, Sor Juana, Tom Jones, Rimbaud, Hurston, O'Connor, Stevens and Bishop, Césaire and Omeros; Marvell joined the record for Donne and Herbert. The lists did not change the atlas's criteria. Most of their science, music and twentieth-century prophecy stays out on purpose.",
      "Biases to be aware of. The list leans toward works available in good English translations, toward literature and political thought, which the reference reader asked for, and toward Italy in its places. It reflects one compiler's judgment and reading."
     ]
    },
@@ -24146,7 +24147,7 @@
     "P": "On earlier syllabi only",
     "I": "Instructor's choice (optional additions)"
    },
-   "intro": "Every work assigned in Columbia's Literature Humanities since 1937, with the years each was read, as Columbia publishes it. Lit Hum is the literary half of the Core; the political and philosophical half, Contemporary Civilization, is a separate course not included here, which is why Hobbes, Locke, Kant and Marx are absent. Entries marked 'present' are treated as the current syllabus. Twelve works were customarily read in excerpts, and are marked. The instructor's-choice titles are examples the page gives of optional additions, not requirements. Titles are given in title case; the page prints them in capitals.",
+   "intro": "Every work assigned in Columbia's Literature Humanities since 1937, with the years each was read, as Columbia publishes it. Lit Hum is the literary half of the Core; the political and philosophical half, Contemporary Civilization, is a separate course with its own list here (Columbia CC), which is why Hobbes, Locke, Kant and Marx are absent from this one. Entries marked 'present' are treated as the current syllabus. Twelve works were customarily read in excerpts, and are marked. The instructor's-choice titles are examples the page gives of optional additions, not requirements. Titles are given in title case; the page prints them in capitals.",
    "items": [
     {
      "g": "P",
@@ -25483,6 +25484,603 @@
      "w": [
       "omeros"
      ]
+    }
+   ]
+  },
+  {
+   "id": "columbiacc",
+   "title": "Columbia Contemporary Civilization, current syllabus",
+   "short": "Columbia CC",
+   "by": "Columbia College",
+   "source": "https://www.college.columbia.edu/core-curriculum/classes/contemporary-civilization",
+   "sourceName": "Columbia College (text supplied by the user, 30 November 2026)",
+   "retrieved": "2026-11-30",
+   "groupWord": "semester",
+   "groups": {
+    "F": "Fall",
+    "S": "Spring"
+   },
+   "supLabel": "starred on the list",
+   "supShort": "starred",
+   "intro": "The year-long reading list of Columbia's Contemporary Civilization, the political, moral and social half of the Core, as Columbia publishes it. The faculty revise it every three years and many instructors add their own selections. Readings are shown in the list's order, under its unit headings where it gives them. Some entries are offered as either-or choices, as printed. Many entries are starred; the list as supplied does not say what the star means, so it is kept as a filter rather than interpreted. Unlike Literature Humanities, there is no published year-by-year history of this course to compare with.",
+   "items": [
+    {
+     "g": "F",
+     "a": "Plato",
+     "t": "Republic",
+     "w": [
+      "republic"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Aristotle",
+     "t": "Nicomachean Ethics",
+     "w": [
+      "ethics"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Aristotle",
+     "t": "Politics",
+     "w": [
+      "politics"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Epicurus",
+     "t": "Letter to Menoeceus",
+     "sec": "Epicureanism and Stoicism",
+     "x": 1
+    },
+    {
+     "g": "F",
+     "a": "Epictetus",
+     "t": "Handbook",
+     "sec": "Epicureanism and Stoicism",
+     "w": [
+      "epictetus"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Aurelius",
+     "t": "Meditations",
+     "an": "Marcus Aurelius",
+     "sec": "Epicureanism and Stoicism",
+     "w": [
+      "marcus"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Bible",
+     "t": "Exodus",
+     "w": [
+      "exodus"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Bible",
+     "t": "Matthew",
+     "w": [
+      "gospels"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Bible",
+     "t": "Romans",
+     "w": [
+      "paul"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Bible",
+     "t": "Galatians",
+     "w": [
+      "paul"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Augustine",
+     "t": "City of God",
+     "w": [
+      "city-of-god"
+     ],
+     "r": [
+      "confessions"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "(unattributed)",
+     "t": "The Qur’an",
+     "w": [
+      "quran"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Ibn Tufayl",
+     "t": "The Story of Hayy Ibn Yaqzan",
+     "sec": "Medieval Rationalism and Mysticism",
+     "x": 1,
+     "w": [
+      "ibn-tufayl"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Al Ghazali",
+     "t": "The Rescuer from Error",
+     "sec": "Medieval Rationalism and Mysticism",
+     "x": 1,
+     "w": [
+      "ghazali"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Ibn Khaldun",
+     "t": "The Muqaddimah",
+     "sec": "Medieval Political Thought",
+     "w": [
+      "ibn-khaldun"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Christine de Pizan",
+     "t": "The Book of the City of Ladies",
+     "sec": "Medieval Political Thought",
+     "w": [
+      "christine"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Machiavelli",
+     "t": "Either the Prince",
+     "w": [
+      "prince"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Machiavelli",
+     "t": "Or the Discourses",
+     "w": [
+      "discourses"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Council of Castile",
+     "t": "El Requerimiento",
+     "sec": "Conquest of the Americas",
+     "x": 1
+    },
+    {
+     "g": "F",
+     "a": "Leon-Portilla, ed.",
+     "t": "The Broken Spears: the Aztec Account of the Conquest of Mexico",
+     "sec": "Conquest of the Americas",
+     "x": 1
+    },
+    {
+     "g": "F",
+     "a": "Vitoria",
+     "t": "On the American Indians",
+     "sec": "Conquest of the Americas",
+     "x": 1
+    },
+    {
+     "g": "F",
+     "a": "Felipe Guamán de Ayala",
+     "t": "Appeal Concerning the Priests",
+     "an": "Felipe Guamán Poma de Ayala",
+     "sec": "Conquest of the Americas",
+     "x": 1
+    },
+    {
+     "g": "F",
+     "a": "Luther",
+     "t": "Preface to the Epistle of St. Paul to the Romans",
+     "x": 1,
+     "w": [
+      "luther"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Luther",
+     "t": "Concerning Governmental Authority",
+     "x": 1,
+     "r": [
+      "luther"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Luther",
+     "t": "The Twelve Articles of the Swabian Peasants",
+     "an": "The Swabian peasants (printed under Luther)",
+     "x": 1
+    },
+    {
+     "g": "F",
+     "a": "Luther",
+     "t": "Friendly Admonition to Peace Concerning the Twelve Articles of the Swabian Peasants",
+     "x": 1,
+     "r": [
+      "luther"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Descartes",
+     "t": "Either a Discourse on the Method",
+     "w": [
+      "descartes"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Descartes",
+     "t": "Or Meditations on First Philosophy",
+     "w": [
+      "descartes"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Hobbes",
+     "t": "Leviathan",
+     "w": [
+      "leviathan"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Locke",
+     "t": "The Second Treatise on Government",
+     "w": [
+      "locke"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Rousseau",
+     "t": "Discourse on the Origin and Foundations of Inequality Among Men",
+     "w": [
+      "rousseau"
+     ],
+     "r": [
+      "rousseau-confessions"
+     ]
+    },
+    {
+     "g": "F",
+     "a": "Rousseau",
+     "t": "On the Social Contract",
+     "w": [
+      "rousseau"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Smith",
+     "t": "The Wealth of Nations",
+     "w": [
+      "smith-wn"
+     ],
+     "r": [
+      "smith-tms"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Kant",
+     "t": "Groundwork of the Metaphysics of Morals",
+     "w": [
+      "kant-groundwork"
+     ],
+     "r": [
+      "kant-critique",
+      "kant-political"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "(unattributed)",
+     "t": "Declaration of Independence",
+     "sec": "Revolutions and Rights",
+     "x": 1,
+     "w": [
+      "federalist"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "(unattributed)",
+     "t": "Amendments to the Constitution of the United States of America",
+     "sec": "Revolutions and Rights",
+     "x": 1,
+     "w": [
+      "federalist"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "(unattributed)",
+     "t": "The Declaration of the Rights of Man and of the Citizen, 1789",
+     "sec": "Revolutions and Rights",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "(unattributed)",
+     "t": "Declaration of the Rights of Woman",
+     "sec": "Revolutions and Rights",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "(unattributed)",
+     "t": "Haitian Constitution of 1801",
+     "sec": "Revolutions and Rights",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "(unattributed)",
+     "t": "The Haitian Declaration of Independence",
+     "sec": "Revolutions and Rights",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "(unattributed)",
+     "t": "The 1805 Constitution of Haiti",
+     "sec": "Revolutions and Rights",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "Wollstonecraft",
+     "t": "A Vindication of the Rights of Women",
+     "w": [
+      "wollstonecraft"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Tocqueville",
+     "t": "Democracy in America",
+     "w": [
+      "tocqueville"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Tocqueville",
+     "t": "Essay on Algeria",
+     "x": 1,
+     "r": [
+      "tocqueville"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Douglass",
+     "t": "What to the Slave Is the Fourth of July?",
+     "sec": "American Perspectives",
+     "x": 1,
+     "w": [
+      "douglass"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Occom",
+     "t": "The Collected Writings of Samson Occom, Mohegan",
+     "sec": "American Perspectives",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "Stanton",
+     "t": "Address to the Legislature of New York",
+     "sec": "American Perspectives",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "Truth",
+     "t": "Ain’t I a Woman?",
+     "sec": "American Perspectives",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "Walker",
+     "t": "Appeal to the Colored Citizens of the World",
+     "sec": "American Perspectives",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "Mill",
+     "t": "On Liberty",
+     "w": [
+      "mill"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Marx",
+     "t": "The Marx-engels Reader",
+     "w": [
+      "marx"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Nietzsche",
+     "t": "On the Genealogy of Morals",
+     "w": [
+      "genealogy"
+     ],
+     "r": [
+      "birth-of-tragedy"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Freud",
+     "t": "Either Civilization and Its Discontents",
+     "w": [
+      "freud"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Freud",
+     "t": "Or Five Lectures on Psycho-Analysis",
+     "r": [
+      "freud"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Du Bois",
+     "t": "The Souls of Black Folk",
+     "w": [
+      "dubois"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Du Bois",
+     "t": "The Souls of White Folk",
+     "x": 1,
+     "r": [
+      "dubois"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Ambedkar",
+     "t": "Annihilation of Caste",
+     "sec": "Anti-Colonialism and Resistance"
+    },
+    {
+     "g": "S",
+     "a": "Arendt",
+     "t": "Crises of the Republic",
+     "sec": "Anti-Colonialism and Resistance",
+     "r": [
+      "arendt"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Gandhi",
+     "t": "Hind Swaraj or Indian Home Rule",
+     "sec": "Anti-Colonialism and Resistance",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "Fanon",
+     "t": "The Wretched of the Earth",
+     "sec": "Anti-Colonialism and Resistance",
+     "w": [
+      "fanon"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "King",
+     "t": "Letter from Birmingham Jail",
+     "sec": "Anti-Colonialism and Resistance",
+     "x": 1,
+     "w": [
+      "king"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Foucault",
+     "t": "Discipline and Punish",
+     "w": [
+      "foucault"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Combahee River Collective",
+     "t": "A Black Feminist Statement",
+     "sec": "Race, Gender, and Sexuality",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "De Beauvoir",
+     "t": "The Second Sex",
+     "sec": "Race, Gender, and Sexuality",
+     "x": 1,
+     "w": [
+      "beauvoir"
+     ]
+    },
+    {
+     "g": "S",
+     "a": "Fields",
+     "t": "Slavery, Race, and Ideology in the United States of America",
+     "sec": "Race, Gender, and Sexuality",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "Saito",
+     "t": "Slow Down: a Degrowth Manifesto",
+     "sec": "Climate and Futures",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "(unattributed)",
+     "t": "An Ecomodernist Manifesto",
+     "sec": "Climate and Futures",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "Pollin",
+     "t": "De-growth vs. a Green New Deal",
+     "sec": "Climate and Futures",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "Burton and Somerville",
+     "t": "Degrowth: a Defence",
+     "sec": "Climate and Futures",
+     "x": 1
+    },
+    {
+     "g": "S",
+     "a": "Whyte",
+     "t": "Is It Colonial Déjà Vu? Indigenous Peoples and Climate Injustice",
+     "sec": "Climate and Futures",
+     "x": 1
     }
    ]
   }
