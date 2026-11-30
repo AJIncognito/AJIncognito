@@ -58,11 +58,21 @@ for (const c of A.clusters) {
 for (const p of A.pathways) for (const s of p.steps) for (const i of s.items) if (!ids.has(i)) errors.push(`pathway ${p.id}: ${i}`);
 for (const p of A.places) for (const i of p.works) if (!ids.has(i)) errors.push(`place ${p.id}: ${i}`);
 for (const i of A.meta.recallSet) if (!ids.has(i)) errors.push(`recallSet: ${i}`);
+if (A.stjohns) {
+  const Y = Object.keys(A.stjohns.years), SB = Object.keys(A.stjohns.subjects);
+  A.stjohns.items.forEach((it, i) => {
+    const at = `stjohns item ${i} (${it.a})`;
+    if (!Y.includes(it.y)) errors.push(`${at}: year ${it.y}`);
+    if (typeof it.a !== 'string' || !it.a) errors.push(`${at}: author`);
+    for (const c of it.sub || '') if (!SB.includes(c)) errors.push(`${at}: subject ${c}`);
+    for (const id of (it.w || []).concat(it.r || [])) if (!ids.has(id)) errors.push(`${at}: unknown work ${id}`);
+  });
+}
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 
 const tierCount = {}; for (const w of A.works) tierCount[w.tier] = (tierCount[w.tier] || 0) + 1;
 const inCluster = new Set(A.clusters.flatMap(c => c.seq.map(s => s[0])));
-console.log(`works ${A.works.length}`, tierCount, `clusters ${A.clusters.length}`, `places ${A.places.length}`,
+console.log(`works ${A.works.length}`, tierCount, `clusters ${A.clusters.length}`, `places ${A.places.length}`, `stjohns ${A.stjohns ? A.stjohns.items.length : 0}`,
   `works in no cluster: ${A.works.filter(w => !inCluster.has(w.id)).map(w => w.id).join(', ') || 'none'}`);
 
 // ---- assemble

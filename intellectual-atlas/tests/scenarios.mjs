@@ -237,7 +237,7 @@ console.log('9-10. Persistence, export, import');
 console.log('11. Narrow screen');
 {
   const { ctx, page, errors } = await fresh({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 2 });
-  for (const hsh of ['today', 'library', 'work-commedia', 'inquiries', 'inquiry-justice', 'map-republic', 'notebook', 'review', 'plan', 'path-ninety', 'companions', 'ai-hamlet', 'places', 'reading', 'about', 'data', 'welcome']) {
+  for (const hsh of ['today', 'library', 'work-commedia', 'inquiries', 'inquiry-justice', 'map-republic', 'notebook', 'review', 'plan', 'path-ninety', 'companions', 'ai-hamlet', 'places', 'reading', 'about', 'data', 'welcome', 'stjohns']) {
     await go(page, hsh);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(over <= 1, 'no sideways page scroll at 390px on #' + hsh, 'overflow ' + over + 'px');
@@ -278,6 +278,39 @@ console.log('12. Search, filters, links, navigation, every page');
   ok(await page.evaluate(() => document.documentElement.getAttribute('data-theme') === 'dark'), 'theme preference applies');
   await go(page, 'data'); await page.selectOption('#set-scale', '125');
   ok(await page.evaluate(() => document.documentElement.style.fontSize === '125%'), 'text size preference applies');
+  ok(errors.length === 0, 'no console errors', errors.join(' | ')); await ctx.close();
+}
+
+console.log("13. The St. John's College list");
+{
+  const { ctx, page, errors } = await fresh();
+  const sj = catalog.stjohns, linked = new Set(sj.items.flatMap(it => it.w || []));
+  ok(sj.items.length === 270 && Object.keys(sj.years).length === 4, 'the full list is in the catalog data (270 entries, four years)');
+  await go(page, 'library');
+  await page.selectOption('#lf-sj', 'any');
+  ok(await page.locator('a.item').count() === linked.size, 'Library filter shows exactly the works on the list', String(await page.locator('a.item').count()) + ' vs ' + linked.size);
+  await page.selectOption('#lf-sj', 'F');
+  ok(await page.locator('a.item[href="#work-iliad"]').count() === 1 && await page.locator('a.item[href="#work-karamazov"]').count() === 0, 'a single year narrows the filter (Freshman: Iliad yes, Karamazov no)');
+  await page.click('text=Clear');
+  ok(await page.locator('a.item').count() === catalog.works.length, 'Clear removes the list filter');
+  await page.click('#lnk-stjohns'); await page.waitForTimeout(90);
+  ok((await page.locator('h1').innerText()).includes("St. John's"), 'the list page opens from the Library');
+  ok(await page.locator('.sjrow').count() === sj.items.length, 'every entry is shown');
+  ok(await page.locator('#nav a[aria-current="page"]').getAttribute('href') === '#library', 'the list page sits under Library in the navigation');
+  await page.click('button[data-sjf="out"]'); await page.waitForTimeout(60);
+  ok(await page.locator('.sjrow').count() === sj.items.filter(it => !it.w).length && await page.locator('.sjrow:has-text("Avogadro")').count() === 1, 'the "not in the atlas" view shows the uncovered readings');
+  await page.uncheck('#sjf-x'); await page.waitForTimeout(60);
+  ok(await page.locator('.sjrow').count() === sj.items.filter(it => !it.w && !it.x).length, 'supplementary blocks can be hidden');
+  await page.click('button[data-sjf="all"]'); await page.check('#sjf-x'); await go(page, 'stjohns-S');
+  ok(await page.locator('.cat[data-year]').evaluateAll(n => n.every(x => x.dataset.year === 'S')) && await page.locator('.sjrow').count() === sj.items.filter(it => it.y === 'S').length, 'a year can be shown alone');
+  await go(page, 'work-iliad');
+  const t = await page.locator('main').innerText();
+  ok(/St\. John's College/i.test(t) && /Freshman/.test(t), 'a work page says where it falls on the list');
+  await go(page, 'work-hayek');
+  ok(!/St\. John's College/i.test(await page.locator('main').innerText()), 'works not on the list carry no St. John\'s note');
+  const bad = await page.evaluate(() => { location.hash = 'stjohns'; return Array.from(document.querySelectorAll('main a[href^="#work-"]')).filter(a => !a.textContent.trim()).length; });
+  ok(bad === 0, 'every atlas link on the list page resolves to a named work');
+  await shot(page, 'stjohns');
   ok(errors.length === 0, 'no console errors', errors.join(' | ')); await ctx.close();
 }
 
