@@ -371,7 +371,7 @@ scope:"Complete.",
 bg:"Euripides' Hippolytus; Racine's Jansenist education.",
 q:["Phèdre is guilty in her own eyes before she has done anything. Is this Greek fate or Augustinian grace withheld?"],
 next:"Euripides' Hippolytus; Proust on Berma's performance; Roland Barthes's On Racine.",
-conn:[["bacchae","inf","Rewrites Euripides' Hippolytus with the queen at the center."],["pascal","ctx","The same Jansenist formation: a will that sees the good and cannot choose it."]]},
+conn:[["hippolytus","inf","Rewrites Euripides' Hippolytus with the queen at the center."],["pascal","ctx","The same Jansenist formation: a will that sees the good and cannot choose it."]]},
 
 {id:"larochefoucauld",a:"François de La Rochefoucauld",t:"Maxims",lang:"French",date:"1665–1678",y:1678,g:"essay",tr:"earlymodern",tier:"exploratory",th:["ambition","self","society","ethics"],hrs:[2,3],d:1,
 dn:"Easy to read, hard to answer. Best in small doses.",

@@ -14,7 +14,7 @@ It takes aesthetic power and rereading from Bloom, the author's-question discipl
 
 | | |
 |---|---|
-| Catalog | 234 reading units: 24 mastery anchors with full records, 18 gateways (plus 29 more works flagged as gateways), 99 essential encounters, 34 selective readings, 59 exploratory |
+| Catalog | 239 reading units: 24 mastery anchors with full records, 18 gateways (plus 29 more works flagged as gateways), 104 essential encounters, 34 selective readings, 59 exploratory |
 | Each record | why it matters, why the text itself, editions and translations, hours, kind of difficulty, what to read, background, interpretive questions, typed connections, further directions, library and scholarship links |
 | Mastery records | before / during (a reading map) / after (open problems), contrasting critics, places and performances, what it unlocks, reasons to return |
 | Inquiries | 25 curated question-clusters with ordered encounters, the disagreement stated, three entry points, scholarship, a synthesis prompt; plus your own, which you can build, reorder, combine and adapt |
@@ -22,7 +22,7 @@ It takes aesthetic power and rereading from Bloom, the author's-question discipl
 | Suggestions | five slots (next, return, tangent, counterpoint, unexpected), each with reasons in words, alternatives, and dismiss / defer / replace |
 | Notebook | quick capture, eleven kinds of note, tags, links to works and inquiries, an open-question inbox, promotion of a question to an inquiry, a periodic review |
 | Portfolio | adjustable proportions, a realistic week with slack, nine starting pathways and one generated from your profile |
-| Other canons | reference lists kept beside the catalog, never merged into it: the St. John's College four-year list (270 entries), the appendix to Bloom's *The Western Canon* (859 entries in four ages), every text assigned in Columbia's Literature Humanities since 1937 (152, plus 19 instructor's-choice examples), and Columbia's current Contemporary Civilization list (70 readings). Each has a Library filter by list and by year or age, a note on each work page, and a page showing what the atlas covers, where it has the author but another work, and what it leaves out. An overview page counts agreement between the lists |
+| Other canons | reference lists kept beside the catalog, never merged into it: the St. John's College four-year list (270 entries), the appendix to Bloom's *The Western Canon* (859 entries in four ages), every text assigned in Columbia's Literature Humanities since 1937 (152, plus 19 instructor's-choice examples), Columbia's current Contemporary Civilization list (70 readings), and the Canon Library's catalog (1,219 works in three tiers; a synthesis of other canons, so not counted as an independent vote). Each has a Library filter by list and by year or age, a note on each work page, and a page showing what the atlas covers, where it has the author but another work, and what it leaves out. An overview page counts agreement between the lists |
 | Companions | an AI prompt builder with eleven roles and fixed ground rules; 39 places and performances (Italy first); genre-specific reading guides |
 | Data | versioned JSON export and import (merge or replace), Markdown notebook export, one automatic backup, validation of imported files |
 
@@ -53,7 +53,7 @@ Fixed rules run in the browser. There is no language model. Unread works are ord
 
 Selection criteria, the reasoning behind the five categories, the comparative shelf, notable absences and known biases are set out in the app under About, with a bibliography that separates what each source documents from what the atlas extrapolates.
 
-**What was and was not verified.** The catalog was written from the compiler's knowledge without a research library. During the build a few web searches were run; the network could not reach the Stanford Encyclopedia or the Columbia reading list. Three reference lists were added afterwards: St. John's, from the college's page (retrieved 30 November 2026); Bloom's appendix, from Robert Teeter's web transcription; Columbia's Literature Humanities history (college.columbia.edu/node/30418); and Columbia's current Contemporary Civilization list, supplied by the user because Columbia's site refused automated requests from this environment. Eleven catalog records were then added where at least two lists agree and the atlas had a gap; their edition notes come from the compiler's knowledge, like the rest. Both are kept as printed apart from a few corrected name spellings. Links from list entries to atlas works were matched automatically and then checked by hand. Bloom's transcription omits Freud, probably a copying slip. Comparing against St. John's caught one false claim in the catalog, that Ghazali is on its list, which has been removed. Consequently:
+**What was and was not verified.** The catalog was written from the compiler's knowledge without a research library. During the build a few web searches were run; the network could not reach the Stanford Encyclopedia or the Columbia reading list. Three reference lists were added afterwards: St. John's, from the college's page (retrieved 30 November 2026); Bloom's appendix, from Robert Teeter's web transcription; Columbia's Literature Humanities history (college.columbia.edu/node/30418); and Columbia's current Contemporary Civilization list, supplied by the user because Columbia's site refused automated requests from this environment; and the Canon Library's published catalog data (canonlibrary.org, retrieved 30 November 2026), of which only titles, authors, dates, tiers and eras are kept. Five more records were added where three independent lists include a work by an author the atlas already covered (Prometheus Bound, Hippolytus and Alcestis, Ajax and Philoctetes, Beyond Good and Evil, Song of Solomon). Eleven catalog records were then added where at least two lists agree and the atlas had a gap; their edition notes come from the compiler's knowledge, like the rest. Both are kept as printed apart from a few corrected name spellings. Links from list entries to atlas works were matched automatically and then checked by hand. Bloom's transcription omits Freud, probably a copying slip. Comparing against St. John's caught one false claim in the catalog, that Ghazali is on its list, which has been removed. Consequently:
 
 - Edition and translation notes reflect knowledge to mid-2026 and should be checked in a catalogue before buying. Two were confirmed (the 2024 Princeton *Capital*; the *Magic Mountain* retranslation announced for 2027). Two are flagged in their entries as unverified (a 2024 Maimonides translation; the extent of the new Oxford Proust).
 - Stanford Encyclopedia addresses were written from memory and not tested; each entry also carries a site-search link.
@@ -63,7 +63,7 @@ Selection criteria, the reasoning behind the five categories, the comparative sh
 
 ## Quality assurance
 
-`node tests/scenarios.mjs` drives the built file in headless Chromium: 138 checks, all passing at the time of commit.
+`node tests/scenarios.mjs` drives the built file in headless Chromium: 143 checks, all passing at the time of commit.
 
 | Scenario | Checked |
 |---|---|
@@ -77,7 +77,7 @@ Selection criteria, the reasoning behind the five categories, the comparative sh
 | Preferences | interests and difficulty appetite change the suggestion |
 | Persistence and data | reload; JSON and Markdown export; reset; import; re-import without duplication; merge keeps newer notes; non-exports refused; script and markup in an import are inert; automatic backup; corrupted storage reported and set aside |
 | Narrow screen | no sideways page scroll at 390 px on 17 views |
-| Other canons | all four lists complete in the data; Library filter matches each list's linked works, narrows by year or age, and "any list" is their union; list pages open from the Library, filter to uncovered readings, hide supplementary blocks, show one group, show Bloom's regional headings; old `#stjohns` links still work; work pages carry a note per list only when on it; Rossetti is not matched to Dante; the Neruda record is linked |
+| Other canons | all five lists complete in the data; Library filter matches each list's linked works, narrows by year or age, and "any list" is their union; list pages open from the Library, filter to uncovered readings, hide supplementary blocks, show one group, show Bloom's regional headings; old `#stjohns` links still work; work pages carry a note per list only when on it; Rossetti is not matched to Dante; the Neruda record is linked |
 | Search, filters, links | search, combined filters, every work, inquiry, pathway and map page renders, every internal link resolves, external links are https |
 
 A content audit was done by reading: references to book, chapter and line numbers, dates and critics were re-examined, two unverifiable claims were softened, and thirteen under-connected works were added to inquiries.
@@ -96,7 +96,7 @@ A content audit was done by reading: references to book, chapter and line number
 
 ```
 src/data/   content only: works by period, inquiries, pathways, places, guides, about text,
-            and 85-stjohns.js, 86-bloom.js, 87-columbia.js, 88-columbia-cc.js: reference lists in one shared format (see 00-init.js)
+            and 85-stjohns.js, 86-bloom.js, 87-columbia.js, 88-columbia-cc.js, 89-canonlibrary.js: reference lists in one shared format (see 00-init.js)
 src/app/    logic: state and storage, recommendations, views
 src/style.css, src/body.html
 build.mjs   validates every cross-reference, then writes dist/

@@ -539,5 +539,15 @@ scope:"'The Drunken Boat', 'Vowels', 'My Bohemia'; the letter to Paul Demeny of 
 bg:"Baudelaire; the Paris Commune of 1871; his relationship with Verlaine.",
 q:["What does 'I is another' mean as a theory of poetry?","Was giving up poetry the final act of the programme or its refutation?"],
 next:"Verlaine; the Surrealists who claimed him; Graham Robb's biography.",
-conn:[["baudelaire","inf","In the 1871 letter he called Baudelaire the first seer, the king of poets."],["pessoa","theme","'I is another', taken literally a generation later in Pessoa's heteronyms."],["waste-land","ctx","Modernist fragmentation descends partly from his prose poems."]]}
+conn:[["baudelaire","inf","In the 1871 letter he called Baudelaire the first seer, the king of poets."],["pessoa","theme","'I is another', taken literally a generation later in Pessoa's heteronyms."],["waste-land","ctx","Modernist fragmentation descends partly from his prose poems."]]},
+{id:"beyond-good-evil",a:"Friedrich Nietzsche",t:"Beyond Good and Evil",lang:"German",date:"1886",y:1886,g:"philosophy",tr:"c19",tier:"encounter",th:["ethics","knowledge","power","self"],hrs:[6,10],d:4,
+dn:"Short numbered sections in shifting tones: argument, aphorism, mockery. The reader has to supply the connections.",
+why:"Nietzsche's most compact statement of his later philosophy, subtitled 'Prelude to a Philosophy of the Future'. It attacks the 'prejudices of philosophers', above all the faith in opposite values, and asks what a philosophy beyond the moral categories of good and evil would look like. The Genealogy of Morality was written to supplement and clarify it.",
+orig:"The book's argument is in its form: perspectives tried on, unmasked, and dropped. Its aphorisms are as quoted as anything Nietzsche wrote and mean less out of context.",
+ed:"Walter Kaufmann (Vintage). Judith Norman, ed. Rolf-Peter Horstmann (Cambridge). Marion Faber (Oxford World's Classics).",
+scope:"Complete: nine parts and an epilogue in verse. Part 1 (the prejudices of philosophers), Part 5 (the natural history of morals) and Part 9 ('What is noble?') are the core.",
+bg:"Plato, Descartes and Kant, whom Part 1 attacks; Schopenhauer.",
+q:["What does Nietzsche mean by the 'will to truth', and why does he think it needs questioning?","Is the 'noble' type of Part 9 a description, an ideal, or a provocation?"],
+next:"On the Genealogy of Morality, its companion; Alexander Nehamas, Nietzsche: Life as Literature; Laurence Lampert, Nietzsche's Task.",
+conn:[["genealogy","prep","The Genealogy's title page says it was written to supplement and clarify this book."],["descartes","opp","Part 1 mocks the certainty of 'I think' as a grammatical habit."],["larochefoucauld","inf","The French moralists' unmasking psychology, which Nietzsche admired."]]}
 );

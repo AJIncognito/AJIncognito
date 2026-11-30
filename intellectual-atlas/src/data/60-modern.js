@@ -599,5 +599,15 @@ scope:"Complete, seven books. Books 1–3 first.",
 bg:"The Iliad and Odyssey; St. Lucia's history between Britain and France; the Middle Passage.",
 q:["Does Omeros need Homer, or does it argue its way free of him?","What heals Philoctete's wound?"],
 next:"Walcott's Collected Poems; his Nobel lecture, 'The Antilles: Fragments of Epic Memory'; Césaire's Notebook.",
-conn:[["iliad","inf","Achille, Hector and Helen recast as St. Lucian fishermen."],["odyssey","inf","Achille's dream voyage to Africa and the narrator's travels through Europe and America, and the return home."],["commedia","inf","Written in a loose terza rima, Dante's verse form."],["ulysses","theme","An ordinary modern life measured against Homer."]]}
+conn:[["iliad","inf","Achille, Hector and Helen recast as St. Lucian fishermen."],["odyssey","inf","Achille's dream voyage to Africa and the narrator's travels through Europe and America, and the return home."],["commedia","inf","Written in a loose terza rima, Dante's verse form."],["ulysses","theme","An ordinary modern life measured against Homer."],["ajax-philoctetes","theme","Philoctete's wound that will not heal, from the Trojan legend Sophocles dramatized."]]},
+{id:"song-of-solomon",a:"Toni Morrison",t:"Song of Solomon",lang:"English",date:"1977",y:1977,g:"novel",tr:"modernism",tier:"encounter",th:["memory","self","history","freedom"],hrs:[12,15],d:3,
+dn:"A large cast and a family history revealed out of order, through songs, names and children's rhymes.",
+why:"Milkman Dead, a privileged and aimless young man in a Michigan city, goes south in search of gold and finds instead his family's history and a legend of an ancestor who flew back to Africa. The novel that established Morrison's reputation, and a quest story that rewrites the Odyssey's homecoming in African American terms.",
+orig:"Meaning is carried by names, songs and folklore that Milkman learns to read as the novel goes on, and the reader learns with him.",
+ed:"Vintage International; Everyman's Library.",
+scope:"Complete.",
+bg:"The Great Migration from the South to Northern cities; the folk tale of the flying Africans.",
+q:["What does Milkman find in the South, and is the ending a flight or a fall?","Why does the novel give so much weight to names?"],
+next:"Beloved; Morrison's essay 'Rootedness: The Ancestor as Foundation'; Ellison's Invisible Man.",
+conn:[["beloved","ctx","The same novelist, a decade earlier: a family's past recovered rather than escaped."],["odyssey","theme","A journey in search of origins and a homecoming of sorts."],["faulkner","theme","A family's buried history in the South, uncovered by a descendant."]]}
 );

@@ -281,7 +281,7 @@ console.log('12. Search, filters, links, navigation, every page');
   ok(errors.length === 0, 'no console errors', errors.join(' | ')); await ctx.close();
 }
 
-console.log("13. Other canons: St. John's, Bloom, Columbia Lit Hum and CC");
+console.log("13. Other canons: St. John's, Bloom, Columbia Lit Hum and CC, Canon Library");
 {
   const { ctx, page, errors } = await fresh();
   const L = Object.fromEntries(catalog.lists.map(l => [l.id, l]));
@@ -317,7 +317,16 @@ console.log("13. Other canons: St. John's, Bloom, Columbia Lit Hum and CC");
   ok(await page.locator('.refrow').count() === bl.items.filter(it => it.g === 'B').length && /england and scotland/i.test(await page.locator('main').innerText()), 'a Bloom age shows its entries under his regional headings');
   ok(await page.locator('.refrow:has-text("Dante Gabriel Rossetti")').count() === 0 || await page.locator('.refrow:has-text("Rossetti") a[href="#work-commedia"]').count() === 0, 'Rossetti is not mistaken for Dante');
   await go(page, 'lists');
-  ok(await page.locator('#lists-table tbody tr').count() === 4 && (await page.locator('main').innerText()).includes('appear on every list'), 'the comparison page lists all four and counts agreement');
+  ok(await page.locator('#lists-table tbody tr').count() === 5 && (await page.locator('main').innerText()).includes('appear on every list'), 'the comparison page lists all five and counts agreement');
+  const clib = L.canonlibrary;
+  ok(clib.items.length === 1219 && clib.items.filter(it => it.g === 'E').length === 153, 'Canon Library: all 1,219 works, 153 in the essential core');
+  ok(clib.items.every(it => !('summary' in it)), 'only factual fields from the Canon Library are kept');
+  await go(page, 'list-canonlibrary-E');
+  ok(await page.locator('.refrow').count() === 153, 'the essential core can be shown alone');
+  await go(page, 'work-hippolytus');
+  ok(await page.locator('[data-list="stjohns"]').count() === 1 && await page.locator('[data-list="columbia"]').count() === 1 && await page.locator('[data-list="bloom"]').count() === 1, 'a work added on three-list agreement shows all three lists');
+  await go(page, 'work-racine');
+  ok(await page.locator('main a[href="#work-hippolytus"]').count() >= 1, 'Racine now points to Euripides\' Hippolytus');
   const cc = L.columbiacc;
   ok(cc.items.length === 70 && cc.items.filter(it => it.g === 'F').length === 32 && cc.items.filter(it => it.x).length === 35, 'Columbia CC: all 70 readings, 32 in the fall, 35 starred');
   await go(page, 'list-columbiacc-S');
