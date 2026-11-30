@@ -281,7 +281,7 @@ console.log('12. Search, filters, links, navigation, every page');
   ok(errors.length === 0, 'no console errors', errors.join(' | ')); await ctx.close();
 }
 
-console.log("13. Other canons: St. John's and Bloom");
+console.log("13. Other canons: St. John's, Bloom, Columbia");
 {
   const { ctx, page, errors } = await fresh();
   const L = Object.fromEntries(catalog.lists.map(l => [l.id, l]));
@@ -298,7 +298,7 @@ console.log("13. Other canons: St. John's and Bloom");
   await page.selectOption('#lf-ref', 'bloom:D');
   ok(await page.locator('a.item[href="#work-neruda"]').count() === 1 && await page.locator('a.item[href="#work-iliad"]').count() === 0, 'a single age narrows it (Chaotic Age: Neruda yes, Iliad no)');
   await page.selectOption('#lf-ref', 'any');
-  ok(await page.locator('a.item').count() === new Set([...onList(sj), ...onList(bl)]).size, '"on any list" is the union of the lists');
+  ok(await page.locator('a.item').count() === new Set(catalog.lists.flatMap(l => [...onList(l)])).size, '"on any list" is the union of the lists');
   await page.click('text=Clear');
   ok(await page.locator('a.item').count() === catalog.works.length, 'Clear removes the list filter');
   await page.click('#lnk-stjohns'); await page.waitForTimeout(90);
@@ -317,7 +317,13 @@ console.log("13. Other canons: St. John's and Bloom");
   ok(await page.locator('.refrow').count() === bl.items.filter(it => it.g === 'B').length && /england and scotland/i.test(await page.locator('main').innerText()), 'a Bloom age shows its entries under his regional headings');
   ok(await page.locator('.refrow:has-text("Dante Gabriel Rossetti")').count() === 0 || await page.locator('.refrow:has-text("Rossetti") a[href="#work-commedia"]').count() === 0, 'Rossetti is not mistaken for Dante');
   await go(page, 'lists');
-  ok(await page.locator('#lists-table tbody tr').count() === 2 && (await page.locator('main').innerText()).includes('appear on every list'), 'the comparison page lists both and counts agreement');
+  ok(await page.locator('#lists-table tbody tr').count() === 3 && (await page.locator('main').innerText()).includes('appear on every list'), 'the comparison page lists all three and counts agreement');
+  const co = L.columbia;
+  ok(co.items.length === 171 && co.items.filter(it => it.g !== 'I').length === 152, 'Columbia: all 152 assigned works plus the 19 instructor\'s-choice examples');
+  await go(page, 'list-columbia-C');
+  ok(await page.locator('.refrow').count() === co.items.filter(it => it.g === 'C').length && (await page.locator('main').innerText()).includes('Inferno'), 'Columbia\'s current syllabus can be shown alone');
+  await go(page, 'library'); await page.selectOption('#lf-ref', 'columbia:C');
+  ok(await page.locator('a.item[href="#work-commedia"]').count() === 1 && await page.locator('a.item[href="#work-rabelais"]').count() === 0, 'Library filter by Columbia\'s current syllabus (Dante yes, Rabelais no)');
   await go(page, 'work-iliad');
   const t = await page.locator('main').innerText();
   ok(await page.locator('[data-list="stjohns"]').count() === 1 && await page.locator('[data-list="bloom"]').count() === 1 && /Freshman/.test(t) && /Theocratic/.test(t), 'a work page says where it falls on each list');

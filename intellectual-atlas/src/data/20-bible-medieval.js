@@ -493,5 +493,15 @@ scope:"Chapters 1–13 make a satisfying first reading; the 'Uji chapters' (45�
 bg:"Heian court life, in which poetry is the medium of courtship.",
 q:["Genji seeks the image of one lost woman in others. Does the narrative indulge him or judge him?"],
 next:"Sei Shōnagon's Pillow Book; Proust.",
-conn:[]}
+conn:[]},
+{id:"parzival",a:"Wolfram von Eschenbach",t:"Parzival",lang:"Middle High German",date:"c. 1200–1210",y:1205,g:"epic",tr:"medieval",tier:"exploratory",th:["faith","love","self","knowledge"],hrs:[15,22],d:3,
+dn:"Long, with an intrusive, joking narrator and a large cast. The first books follow Parzival's father, not the hero.",
+why:"The greatest medieval German romance. A boy raised in ignorance of knighthood blunders into the Grail castle, fails to ask the question that would heal its wounded king, and spends years earning a second chance. Wolfram turns Chrétien's unfinished Grail story into a whole account of how a person grows from foolishness to compassion.",
+orig:"The narrator's voice, ironic, digressive and humane, carries much of the meaning. The failure to ask 'what ails you?' only weighs as it should after the slow build-up.",
+ed:"A. T. Hatto (Penguin, 1980) is clear and well annotated. Cyril Edwards (Oxford World's Classics) is more recent and includes Titurel. Mustard and Passage (Vintage, 1961) is the older standard.",
+scope:"Complete, sixteen books. If selecting: Books 3–6 (youth, the Grail castle, the curse), 9 (the hermit Trevrizent on Good Friday), 15–16 (the half-brother Feirefiz and the return).",
+bg:"Chrétien de Troyes's unfinished Story of the Grail, which Wolfram adapts and completes. Wolfram claims another source, 'Kyot', whom most scholars think he invented.",
+q:["Why is failing to ask a question the decisive sin, and what does the question show that heroic deeds cannot?","What does the meeting with Feirefiz, Parzival's half-brother from the East, say about Christian and pagan knighthood?"],
+next:"Chrétien's Perceval for comparison; Gottfried's Tristan, its great contemporary rival; Wagner's Parsifal.",
+conn:[["chretien","inf","Retells and completes Chrétien's unfinished Story of the Grail."],["gawain","theme","Gawain is the second hero here too; two poets' versions of a courteous knight tested."]]}
 );
