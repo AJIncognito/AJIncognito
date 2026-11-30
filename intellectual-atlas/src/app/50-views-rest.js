@@ -184,8 +184,13 @@ function markdown() {
     L.push('**' + NOTE_LABEL[n.type] + '** · ' + n.ts.slice(0, 10) + (OPEN_TYPES.includes(n.type) ? (n.open ? ' · open' : ' · settled') : '') + (n.works.length ? ' · ' + n.works.filter(id => W[id]).map(id => wl(W[id])).join('; ') : '') + (n.clusters.length ? ' · inquiry: ' + n.clusters.map(id => (inquiry(id) || {}).short || id).join('; ') : ''), '', n.text, ''); });
   return L.join('\n');
 }
-function download(name, text, type) {
-  try { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }); document.body.append(a); a.click(); a.remove(); return true; } catch (e) { return false; }
+// On the hosted page, files go through the viewer's save dialog (downloads capability); elsewhere, an ordinary link.
+async function download(name, text, type) {
+  try {
+    const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({ filename: name, data: text }); return 'saved'; }
+  } catch (e) { if (e && e.code === 'declined') return 'declined'; }
+  try { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }); document.body.append(a); a.click(); a.remove(); return 'link'; } catch (e) { return 'failed'; }
 }
 VIEWS.data = function () {
   const v = h('div', { class: 'stack' }, h('h1', { text: 'Preferences and data' }));
@@ -193,14 +198,25 @@ VIEWS.data = function () {
     h('label', { class: 'f' }, 'Appearance', h('select', { id: 'set-theme', onchange: e => { S.settings.theme = e.target.value; save(); applySettings(); } }, [['auto', 'Follow the device'], ['light', 'Light'], ['dark', 'Dark']].map(([k, t]) => h('option', { value: k, text: t, selected: S.settings.theme === k })))),
     h('label', { class: 'f' }, 'Text size', h('select', { id: 'set-scale', onchange: e => { S.settings.scale = +e.target.value; save(); applySettings(); } }, [[90, 'Smaller'], [100, 'Standard'], [112, 'Larger'], [125, 'Large'], [140, 'Very large']].map(([k, t]) => h('option', { value: k, text: t, selected: S.settings.scale === k })))),
     h('a', { class: 'btn', href: '#welcome', text: 'Reading profile and interests' })));
-  v.append(h('h2', { text: 'Where your data lives' }), P('In this browser, on this device, and nowhere else. ' + (persist ? '' : 'At the moment this browser is refusing to store anything, so your work will be lost when the page closes unless you export it. ') + 'Browser storage can be cleared by the browser, by private browsing, or by opening the atlas from a different place. An export is the only durable copy.'),
+  const sy = h('section', { id: 'sync' }, h('h2', { text: 'Sync across devices' }));
+  if (SY.avail === null) sy.append(P('Checking whether sync is available here…', 'muted small'));
+  else if (!SY.avail) sy.append(P('Sync works on the hosted page when you are signed in to Claude. This copy cannot sync (a downloaded file, a signed-out visit, or an app that does not offer it). Use export and import below to move your records.', 'muted'));
+  else if (!SY.on) sy.append(P('Turn sync on to keep your records in your Claude account as well as in this browser. The same records then appear on every device where you open this page signed in and turn sync on. They are stored privately under this page: nobody else who can open it can read them, including the page\'s owner. Appearance settings stay per device.'),
+    P('The first time, whatever is on this device and whatever is already in your account are combined, so nothing is lost. Turn it on once on each device.', 'small muted'),
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', id: 'sync-on', text: 'Turn on sync', onclick: syncEnable })));
+  else sy.append(P('On. Changes are sent a moment after you make them and arrive on your other devices within seconds while the page is open there; otherwise the next time it opens.', 'small'),
+    h('div', { class: 'row' }, h('button', { type: 'button', id: 'sync-off', text: 'Turn off on this device', onclick: () => { syncStop(); toast('Sync is off on this device. Your account copy is kept.'); refresh(); } }),
+      h('button', { type: 'button', class: 'quiet', id: 'sync-erase', text: 'Delete the account copy', onclick: () => confirmAct('Delete the copy of your records kept in your Claude account? Records on this device stay; other devices keep theirs but stop syncing until sync is turned on again.', 'Delete account copy', () => { syncErase(); }) })));
+  sy.append(h('p', { class: 'sans small', id: 'sync-status', 'aria-live': 'polite', text: syncLine() }));
+  v.append(sy);
+  v.append(h('h2', { text: 'Where your data lives' }), P((SY.on ? 'In this browser, and in your Claude account through sync. ' : 'In this browser, on this device, and nowhere else. ') + (persist ? '' : 'At the moment this browser is refusing to store anything, so your work will be lost when the page closes unless you export it. ') + 'Browser storage can be cleared by the browser, by private browsing, or by opening the atlas from a different place. An export is the only durable copy.'),
     P(S.lastExport ? 'Last export: ' + fmtDate(S.lastExport) + '.' : 'You have not exported yet.', 'sans small'),
     P(Object.keys(S.works).length + ' works marked, ' + S.notes.length + ' notes, ' + S.inquiries.length + ' inquiries of your own.', 'sans small muted'));
   const area = h('textarea', { class: 'code', id: 'data-area', 'aria-label': 'Export or import text', placeholder: 'An export appears here as text if you choose “Show as text”. To import, paste an export here or choose a file.' });
   const exp = (kind, show) => { const text = kind === 'json' ? JSON.stringify(Object.assign({}, S, { exported: new Date().toISOString() }), null, 1) : markdown();
     S.lastExport = today(); save();
     if (show) { area.value = text; area.focus(); area.select(); toast('Shown below. Copy it somewhere safe.'); }
-    else if (download('intellectual-atlas-' + today() + (kind === 'json' ? '.json' : '-notebook.md'), text, kind === 'json' ? 'application/json' : 'text/markdown')) toast('If no file appeared, use “Show as text” and copy it.'); };
+    else download('intellectual-atlas-' + today() + (kind === 'json' ? '.json' : '-notebook.md'), text, kind === 'json' ? 'application/json' : 'text/markdown').then(r => toast(r === 'saved' ? 'Saved.' : r === 'declined' ? 'Not saved.' : 'If no file appeared, use “Show as text” and copy it.')); };
   v.append(h('h2', { text: 'Export' }), h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', id: 'exp-json', text: 'Download full backup (.json)', onclick: () => exp('json') }), h('button', { type: 'button', id: 'exp-md', text: 'Download notebook (.md)', onclick: () => exp('md') }),
     h('button', { type: 'button', class: 'quiet', id: 'show-json', text: 'Show backup as text', onclick: () => exp('json', true) }), h('button', { type: 'button', class: 'quiet', id: 'show-md', text: 'Show notebook as text', onclick: () => exp('md', true) })),
     P('The backup holds everything and can be imported again. The notebook file is plain Markdown for reading or keeping elsewhere. Some viewers block downloads; “Show as text” always works.', 'small muted'));
@@ -214,7 +230,7 @@ VIEWS.data = function () {
   v.append(h('h2', { text: 'Recovery' }));
   if (bak && bak.state) v.append(P('An automatic backup was kept on ' + fmtDate(String(bak.when || '')) + ' (' + str(bak.reason, 40) + ').', 'small'), h('div', { class: 'row' }, h('button', { type: 'button', id: 'restore', text: 'Restore that backup', onclick: () => confirmAct('Go back to the automatic backup? The present state will become the backup.', 'Restore', () => { try { const old = clean(bak.state); backup('before restore'); S = old; save(); applySettings(); render(); toast('Restored.'); } catch (e) { toast('The backup could not be read.'); } }) })));
   else v.append(P('The atlas keeps one automatic backup before any import, restore or reset. There is none yet.', 'small muted'));
-  v.append(h('div', { class: 'row' }, h('button', { type: 'button', class: 'quiet', id: 'reset', text: 'Erase everything and start again', onclick: () => confirmAct('Erase all records, notes and preferences in this browser? An automatic backup is kept, but export first if you care about this data.', 'Erase', () => { backup('before reset'); S = blank(); save(); applySettings(); go('today'); }) })));
+  v.append(h('div', { class: 'row' }, h('button', { type: 'button', class: 'quiet', id: 'reset', text: 'Erase everything and start again', onclick: () => confirmAct('Erase all records, notes and preferences in this browser?' + (SY.on ? ' Sync is on, so this also erases them from your account copy and, through it, from your other devices.' : '') + ' An automatic backup is kept here, but export first if you care about this data.', 'Erase', () => { backup('before reset'); S = blank(); save(); applySettings(); go('today'); }) })));
   return v;
 };
 
@@ -242,7 +258,7 @@ VIEWS.welcome = function () {
 
 /* ---------- start ---------- */
 function boot() {
-  load(); applySettings();
+  load(); syncBaseline(); applySettings();
   const dl = $('#dl-works');
   D.works.forEach(w => { const l = wl(w); WORK_LABELS[l] = w.id; dl.append(h('option', { value: l })); });
   const gq = $('#q-global');
@@ -256,8 +272,9 @@ function boot() {
     else if (e.key === '/') { e.preventDefault(); gq.focus(); }
   });
   window.addEventListener('hashchange', () => { render(); $('#main').focus({ preventScroll: true }); });
-  $('#foot').textContent = 'Your records stay in this browser. Suggestions come from fixed local rules, not an AI. Press n for a note, / to search.';
+  $('#foot').textContent = 'Your records stay in this browser unless you turn on sync (Data). Suggestions come from fixed local rules, not an AI. Press n for a note, / to search.';
   render();
+  syncInit();
 }
 boot();
 })();

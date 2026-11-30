@@ -6053,7 +6053,7 @@ ATLAS.meta.about = [
 "Reading-hour estimates are rough ranges for an attentive adult and have not been measured.",
 "Claims about learning techniques rest on research mostly done with students learning factual material. Whether they carry over to adults reading literature for understanding is plausible and unproven. Nothing you write in the thinking tools is assessed, and the atlas makes no claim about what you have learned."]},
 {h:"Your data",p:[
-"Everything you record lives in this browser's local storage on this device and nowhere else. Nothing is transmitted. The only network activity is when you choose to follow a link to a library, a text or a search.",
+"Everything you record lives in this browser's local storage on this device. Nothing is transmitted unless you turn on sync, or follow a link to a library, a text or a search. Sync (Data page, hosted page only) also keeps your records in your Claude account, stored privately under this page: nobody else who can open the page can read them, including its owner. Records then follow you to any device where you open the page signed in and turn sync on. When two devices change the same record, the later change wins; changes to different records are all kept, and deletions travel too. Appearance settings stay on each device.",
 "Local storage is not permanent. It is tied to this browser and to the address the atlas was opened from; a downloaded copy opened from a different folder, a different browser, a private window, or a cleared history will each see an empty atlas. Make exports. The Data page shows the date of the last one.",
 "Exports are plain JSON with a schema number, and the notebook exports as Markdown that will be readable in fifty years. Imports are validated field by field; text is always displayed as text and never run. Before any import, reset or restore the atlas keeps one automatic backup of the previous state."]}
 ];
@@ -6148,7 +6148,7 @@ function blank() {
     works: {}, notes: [], inquiries: [],
     rec: { dismissed: {}, deferred: {}, skip: {} },
     plan: { alloc: [40, 30, 20, 10], pathway: '', inquiry: '' },
-    settings: { theme: 'auto', scale: 100 }, lastExport: '' };
+    settings: { theme: 'auto', scale: 100 }, lastExport: '', sync: { m: {}, tomb: {} } };
 }
 const str = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
 const arrOf = (v, max, n) => Array.isArray(v) ? v.filter(x => typeof x === 'string').slice(0, n || 60).map(x => x.slice(0, max)) : [];
@@ -6183,8 +6183,13 @@ function clean(raw) {
   s.plan.pathway = str(pl.pathway, 40); s.plan.inquiry = str(pl.inquiry, 40);
   s.settings = { theme: ['auto', 'light', 'dark'].includes(st.theme) ? st.theme : 'auto', scale: num(st.scale, 85, 140, 100) };
   s.lastExport = dateStr(raw.lastExport);
+  // Change log used by cross-device sync: when each record last changed, and when records were deleted (ms since 1970).
+  const sy = raw.sync && typeof raw.sync === 'object' ? raw.sync : {};
+  for (const k of ['m', 'tomb']) if (sy[k] && typeof sy[k] === 'object') for (const key of Object.keys(sy[k]).slice(0, 60000))
+    if (SYNC_KEY.test(key) && typeof sy[k][key] === 'number' && isFinite(sy[k][key])) s.sync[k][key] = sy[k][key];
   return s;
 }
+const SYNC_KEY = /^(sec:(profile|plan|rec)|[wnq]:[A-Za-z0-9-]{1,60})$/;
 let S, loadProblem = '';
 function load() {
   const raw = store.get(KEY);
@@ -6196,7 +6201,7 @@ function load() {
     S = blank();
   }
 }
-function save() { if (!store.set(KEY, JSON.stringify(S))) toast('This browser is not saving changes. Export from Data to keep your work.'); }
+function save() { syncStamp(); if (!store.set(KEY, JSON.stringify(S)) && !SY.on) toast('This browser is not saving changes. Export from Data to keep your work.'); syncSoon(); }
 function backup(reason) { store.set(BAK, JSON.stringify({ when: new Date().toISOString(), reason, state: S })); }
 // Merge an imported state into the current one without duplicating or discarding anything the reader wrote.
 function merge(inc) {
@@ -6239,6 +6244,203 @@ function addNote(n) {
   const note = { id: uid(), ts: new Date().toISOString().slice(0, 19), type: n.type || 'reflection', text, works: n.works || [], clusters: n.clusters || [], tags, open: OPEN_TYPES.includes(n.type), resolved: '' };
   S.notes.unshift(note); save(); return note;
 }
+
+/* ---------- cross-device sync (opt-in, hosted page only) ----------
+   Records are kept in this artifact's private per-person store (db path data/users/<id>/atlas/...),
+   which only the signed-in person can read or write; nobody else who opens the page sees it.
+   Unit of sync: one record = a section (profile, plan, recommendation feedback), a work's reading record,
+   a note, or a personal inquiry. Each carries its last-change time in S.sync.m; deletions in S.sync.tomb.
+   Merging keeps, per record, the newest version (a deletion beats an older edit). Ties are broken by
+   comparing content, so every device reaches the same result. Appearance settings stay on each device.
+   Remote layout, in collection data/users/<id>/atlas:
+     core   {sec: {profile|plan|rec: {v, m}}, q: {id: {v, m} | null}, x: {key: m}}   x = deletions
+     works  {w: {id: {v, m} | null}}
+     n-YYYY-MM-k  {n: {id: {v, m} | null}}   notes by quarter-month, so no document nears the 256 KiB limit */
+const SY = { avail: null, on: false, status: 'off', last: 0, err: '', first: false };
+const SYNC_FLAG = 'intellectual-atlas.sync';
+let SIG = {};                // key -> JSON of the record as last stamped
+let SDB = null, SUID = null, SUNSUB = null, SREMOTE = null, SDEF = false, SWRITING = false, SAGAIN = false, STIMER = 0, SLOADT = 0;
+
+function syncItems(st) {
+  const o = { 'sec:profile': st.profile, 'sec:plan': st.plan, 'sec:rec': st.rec };
+  Object.keys(st.works).forEach(id => { o['w:' + id] = st.works[id]; });
+  st.notes.forEach(n => { o['n:' + n.id] = n; });
+  st.inquiries.forEach(q => { o['q:' + q.id] = q; });
+  return o;
+}
+function syncBaseline() { SIG = {}; const it = syncItems(S); for (const k in it) SIG[k] = JSON.stringify(it[k]); }
+// Called by save(): records the time of every record whose content changed, and every deletion.
+function syncStamp() {
+  if (!S.sync) S.sync = { m: {}, tomb: {} };
+  const now = Date.now(), it = syncItems(S), seen = {};
+  for (const k in it) {
+    seen[k] = 1; const j = JSON.stringify(it[k]);
+    if (SIG[k] !== j) { SIG[k] = j; S.sync.m[k] = now; delete S.sync.tomb[k]; }
+  }
+  for (const k in SIG) if (!seen[k]) { delete SIG[k]; delete S.sync.m[k]; if (k.slice(0, 4) !== 'sec:') S.sync.tomb[k] = now; }
+}
+const noteDoc = n => { const d = +String(n.ts).slice(8, 10) || 1; return 'n-' + String(n.ts).slice(0, 7) + '-' + Math.min(3, Math.floor((d - 1) / 8)); };
+
+// Remote snapshot -> {key: {m, v, doc} | {m, doc, del: true}}
+function syncParse(snap) {
+  const R = {}, X = {};
+  snap.docs.forEach(d => {
+    if (!d.exists) return; const b = d.data() || {};
+    if (d.id === 'core') {
+      const sec = b.sec || {}; ['profile', 'plan', 'rec'].forEach(k => { const e = sec[k]; if (e && typeof e === 'object' && e.v && typeof e.v === 'object') R['sec:' + k] = { m: +e.m || 0, v: e.v, doc: 'core' }; });
+      Object.keys(b.q || {}).forEach(id => { const e = b.q[id]; R['q:' + id] = e && e.v ? { m: +e.m || 0, v: e.v, doc: 'core' } : { m: 0, del: true, doc: 'core' }; });
+      Object.assign(X, b.x || {});
+    } else {
+      const f = d.id === 'works' ? 'w' : d.id.slice(0, 2) === 'n-' ? 'n' : null; if (!f) return;
+      const box = b[f] || {};
+      Object.keys(box).forEach(id => { const e = box[id]; R[f + ':' + id] = e && e.v ? { m: +e.m || 0, v: e.v, doc: d.id } : { m: 0, del: true, doc: d.id }; });
+    }
+  });
+  Object.keys(X).forEach(k => { if (!SYNC_KEY.test(k)) return; const m = +X[k] || 0, r = R[k]; if (!r || r.del || r.m <= m) R[k] = { m, del: true, doc: r ? r.doc : null }; });
+  Object.keys(R).forEach(k => { if (!SYNC_KEY.test(k)) delete R[k]; });
+  return R;
+}
+// The merge rule, used identically on every device.
+function syncPick(a, b) {
+  if (!a) return b; if (!b) return a;
+  if (a.m !== b.m) return a.m > b.m ? a : b;
+  if (!!a.del !== !!b.del) return a.del ? a : b;
+  if (a.del) return a;
+  return JSON.stringify(a.v) >= JSON.stringify(b.v) ? a : b;
+}
+function syncLocal() {
+  const L = {}, it = syncItems(S);
+  for (const k in it) L[k] = { m: S.sync.m[k] || 0, v: it[k] };
+  for (const k in S.sync.tomb) if (!L[k]) L[k] = { m: S.sync.tomb[k], del: true };
+  return L;
+}
+const same = (a, b) => !!a && !!b && !!a.del === !!b.del && a.m === b.m && (a.del || JSON.stringify(a.v) === JSON.stringify(b.v));
+
+// Bring remote changes into this device. Returns true if anything local changed.
+function syncApply(R) {
+  const L = syncLocal(), keys = new Set(Object.keys(L).concat(Object.keys(R))), W = {};
+  let changed = false;
+  keys.forEach(k => { const w = syncPick(L[k], R[k]); W[k] = w; if (w !== L[k] && !same(w, L[k])) changed = true; });
+  if (!changed) return false;
+  const val = k => W[k] && !W[k].del ? W[k].v : undefined;
+  const raw = { app: 'intellectual-atlas', schema: 1, created: S.created, lastExport: S.lastExport, settings: S.settings,
+    profile: val('sec:profile') || S.profile, plan: val('sec:plan') || S.plan, rec: val('sec:rec') || S.rec, works: {}, notes: [], inquiries: [] };
+  keys.forEach(k => { const v = val(k); if (!v) return; const id = k.slice(2);
+    if (k[0] === 'w') raw.works[id] = v; else if (k[0] === 'n') raw.notes.push(v); else if (k[0] === 'q') raw.inquiries.push(v); });
+  let S2; try { S2 = clean(raw); } catch (e) { return false; }   // remote data is validated like an import
+  S2.notes.sort((a, b) => (b.ts > a.ts ? 1 : b.ts < a.ts ? -1 : 0));
+  S2.inquiries.sort((a, b) => (a.created + a.id).localeCompare(b.created + b.id));
+  S2.sync = { m: {}, tomb: {} };
+  keys.forEach(k => { const w = W[k]; if (!w) return; if (w.del) S2.sync.tomb[k] = w.m; else if (w.m) S2.sync.m[k] = w.m; });
+  S = S2; syncBaseline(); store.set(KEY, JSON.stringify(S));
+  return true;
+}
+// Upload whatever this device has that the account copy lacks or holds in an older version.
+async function syncPush() {
+  if (!SY.on || !SDB || !SREMOTE || !SDEF) return;
+  if (SWRITING) { SAGAIN = true; return; }
+  SWRITING = true;
+  try {
+    const L = syncLocal(), R = SREMOTE, docs = {}, put = (doc, path, val) => { const d = docs[doc] || (docs[doc] = {}); let o = d; for (let i = 0; i < path.length - 1; i++) o = o[path[i]] || (o[path[i]] = {}); o[path[path.length - 1]] = val; };
+    for (const k in L) {
+      const l = L[k], r = R[k];
+      if (syncPick(l, r) !== l || same(l, r)) continue;   // the account copy is as new or newer
+      const kind = k.slice(0, k.indexOf(':')), id = k.slice(k.indexOf(':') + 1);
+      if (l.del) {
+        put('core', ['x', k], l.m);
+        const where = r && r.doc ? r.doc : kind === 'q' ? 'core' : kind === 'w' ? 'works' : null;
+        if (where) put(where, [kind === 'q' ? 'q' : kind, id], null);   // remove the content itself, not just mark it
+        continue;
+      }
+      const e = { v: l.v, m: l.m };
+      if (kind === 'sec') put('core', ['sec', id], e);
+      else if (kind === 'q') put('core', ['q', id], e);
+      else if (kind === 'w') put('works', ['w', id], e);
+      else put(noteDoc(l.v), ['n', id], e);
+    }
+    const col = SDB.collection('data/users/' + SUID + '/atlas');
+    for (const d of Object.keys(docs)) {
+      const ref = col.doc(d);
+      if (SREMOTE.__docs && SREMOTE.__docs.has(d)) await ref.update(docs[d]); else await ref.set(docs[d]);
+    }
+    if (Object.keys(docs).length) { SY.last = Date.now(); }
+    SY.status = 'synced'; SY.err = '';
+  } catch (e) {
+    SY.status = 'error';
+    SY.err = e && e.code === 'quota_exceeded' ? 'The account copy is full. Export a backup and delete old notes.' : e && e.code === 'invalid_argument' ? 'A record was too large to sync. Export a backup, then shorten very long notes.' : 'The account copy could not be reached. Changes are kept on this device and will be sent later.';
+  } finally {
+    SWRITING = false; syncShow();
+    if (SAGAIN) { SAGAIN = false; setTimeout(syncPush, 400); }
+  }
+}
+function syncSoon() { if (!SY.on) return; clearTimeout(STIMER); STIMER = setTimeout(syncPush, 1500); }
+function syncShow() { const el = document.getElementById('sync-status'); if (el) el.textContent = syncLine(); }
+function syncLine() {
+  if (SY.avail === false) return 'Sync is not available in this copy.';
+  if (!SY.on) return 'Sync is off on this device.';
+  if (SY.status === 'connecting') return 'Connecting to your account copy…';
+  if (SY.status === 'error') return 'Sync problem: ' + SY.err;
+  if (SY.status === 'slow') return 'Your account copy has not answered yet. Changes are kept here and will be sent when it does.';
+  return 'Synced with your account' + (SY.last ? ', last change sent ' + new Date(SY.last).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '') + '.';
+}
+function syncTyping() { const a = document.activeElement; return ($('#dlg') && $('#dlg').open) || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox'); }
+let SPENDING = false;
+function syncRefresh() {
+  if (syncTyping()) { SPENDING = true; return; }
+  SPENDING = false; applySettings(); refresh();
+}
+document.addEventListener('focusout', () => { if (SPENDING) setTimeout(() => { if (SPENDING && !syncTyping()) syncRefresh(); }, 300); });
+function syncStart() {
+  if (!SDB || !SUID || SUNSUB) return;
+  SY.status = 'connecting'; SDEF = false; syncShow();
+  clearTimeout(SLOADT); SLOADT = setTimeout(() => { if (!SDEF && SY.status === 'connecting') { SY.status = 'slow'; syncShow(); } }, 10000);
+  SUNSUB = SDB.collection('data/users/' + SUID + '/atlas').onSnapshot(snap => {
+    const R = syncParse(snap); R.__docs = new Set(snap.docs.filter(d => d.exists).map(d => d.id));
+    Object.defineProperty(R, '__docs', { enumerable: false });
+    SREMOTE = R;
+    if (!snap.metadata.fromCache) { SDEF = true; clearTimeout(SLOADT); if (SY.status !== 'error') SY.status = 'synced'; }
+    if (SDEF && SY.first) {   // first time on this device: combine both sides additively, so neither loses anything
+      SY.first = false;
+      const raw = { app: 'intellectual-atlas', schema: 1, profile: (R['sec:profile'] || {}).v, plan: (R['sec:plan'] || {}).v, rec: (R['sec:rec'] || {}).v, works: {}, notes: [], inquiries: [] };
+      Object.keys(R).forEach(k => { const e = R[k]; if (!e.v) return; if (k[0] === 'w') raw.works[k.slice(2)] = e.v; else if (k[0] === 'n') raw.notes.push(e.v); else if (k[0] === 'q') raw.inquiries.push(e.v); });
+      try { const inc = clean(raw); backup('before first sync'); merge(inc); save(); } catch (e) { /* nothing usable remotely */ }
+    }
+    if (syncApply(R)) syncRefresh();
+    syncShow();
+    if (SDEF) syncSoon();
+  }, err => {
+    SUNSUB = null; SY.status = 'error';
+    SY.err = err && err.code === 'revoked' ? 'Access to the account copy ended. Reload the page to try again.' : 'The account copy could not be reached. Reload the page to try again.';
+    syncShow();
+  });
+}
+function syncStop() { if (SUNSUB) { SUNSUB(); SUNSUB = null; } SREMOTE = null; SDEF = false; SY.on = false; SY.status = 'off'; store.set(SYNC_FLAG, 'off'); syncShow(); }
+async function syncInit() {
+  const c = window.claude;
+  if (!c || typeof c.use !== 'function') { SY.avail = false; syncShow(); return; }
+  try {
+    const [db, user] = await Promise.all([c.use('db'), c.use('user')]);
+    const uid = user ? await user.id() : null;
+    if (!db || !uid) { SY.avail = false; syncShow(); if (current.name === 'data') refresh(); return; }
+    SDB = db; SUID = uid; SY.avail = true;
+    if (store.get(SYNC_FLAG) === 'on') { SY.on = true; syncStart(); }
+  } catch (e) { SY.avail = false; }
+  syncShow(); if (current.name === 'data') refresh();
+}
+function syncEnable() {
+  if (!SY.avail) return;
+  SY.on = true; SY.first = true; store.set(SYNC_FLAG, 'on'); syncStart(); refresh();
+}
+async function syncErase() {
+  if (!SDB || !SUID) return;
+  try {
+    const snap = await SDB.collection('data/users/' + SUID + '/atlas').get();
+    for (const d of snap.docs) await SDB.collection('data/users/' + SUID + '/atlas').doc(d.id).delete();
+    syncStop(); toast('The account copy is deleted. Records on this device are untouched.');
+  } catch (e) { toast('Could not delete the account copy. Try again later.'); }
+  refresh();
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && SY.on) { clearTimeout(STIMER); syncPush(); } });
 
 /* ---------- recommendations ----------
    Deterministic local heuristics. No language model is involved and nothing leaves the browser.
@@ -7255,8 +7457,13 @@ function markdown() {
     L.push('**' + NOTE_LABEL[n.type] + '** · ' + n.ts.slice(0, 10) + (OPEN_TYPES.includes(n.type) ? (n.open ? ' · open' : ' · settled') : '') + (n.works.length ? ' · ' + n.works.filter(id => W[id]).map(id => wl(W[id])).join('; ') : '') + (n.clusters.length ? ' · inquiry: ' + n.clusters.map(id => (inquiry(id) || {}).short || id).join('; ') : ''), '', n.text, ''); });
   return L.join('\n');
 }
-function download(name, text, type) {
-  try { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }); document.body.append(a); a.click(); a.remove(); return true; } catch (e) { return false; }
+// On the hosted page, files go through the viewer's save dialog (downloads capability); elsewhere, an ordinary link.
+async function download(name, text, type) {
+  try {
+    const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({ filename: name, data: text }); return 'saved'; }
+  } catch (e) { if (e && e.code === 'declined') return 'declined'; }
+  try { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }); document.body.append(a); a.click(); a.remove(); return 'link'; } catch (e) { return 'failed'; }
 }
 VIEWS.data = function () {
   const v = h('div', { class: 'stack' }, h('h1', { text: 'Preferences and data' }));
@@ -7264,14 +7471,25 @@ VIEWS.data = function () {
     h('label', { class: 'f' }, 'Appearance', h('select', { id: 'set-theme', onchange: e => { S.settings.theme = e.target.value; save(); applySettings(); } }, [['auto', 'Follow the device'], ['light', 'Light'], ['dark', 'Dark']].map(([k, t]) => h('option', { value: k, text: t, selected: S.settings.theme === k })))),
     h('label', { class: 'f' }, 'Text size', h('select', { id: 'set-scale', onchange: e => { S.settings.scale = +e.target.value; save(); applySettings(); } }, [[90, 'Smaller'], [100, 'Standard'], [112, 'Larger'], [125, 'Large'], [140, 'Very large']].map(([k, t]) => h('option', { value: k, text: t, selected: S.settings.scale === k })))),
     h('a', { class: 'btn', href: '#welcome', text: 'Reading profile and interests' })));
-  v.append(h('h2', { text: 'Where your data lives' }), P('In this browser, on this device, and nowhere else. ' + (persist ? '' : 'At the moment this browser is refusing to store anything, so your work will be lost when the page closes unless you export it. ') + 'Browser storage can be cleared by the browser, by private browsing, or by opening the atlas from a different place. An export is the only durable copy.'),
+  const sy = h('section', { id: 'sync' }, h('h2', { text: 'Sync across devices' }));
+  if (SY.avail === null) sy.append(P('Checking whether sync is available here…', 'muted small'));
+  else if (!SY.avail) sy.append(P('Sync works on the hosted page when you are signed in to Claude. This copy cannot sync (a downloaded file, a signed-out visit, or an app that does not offer it). Use export and import below to move your records.', 'muted'));
+  else if (!SY.on) sy.append(P('Turn sync on to keep your records in your Claude account as well as in this browser. The same records then appear on every device where you open this page signed in and turn sync on. They are stored privately under this page: nobody else who can open it can read them, including the page\'s owner. Appearance settings stay per device.'),
+    P('The first time, whatever is on this device and whatever is already in your account are combined, so nothing is lost. Turn it on once on each device.', 'small muted'),
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', id: 'sync-on', text: 'Turn on sync', onclick: syncEnable })));
+  else sy.append(P('On. Changes are sent a moment after you make them and arrive on your other devices within seconds while the page is open there; otherwise the next time it opens.', 'small'),
+    h('div', { class: 'row' }, h('button', { type: 'button', id: 'sync-off', text: 'Turn off on this device', onclick: () => { syncStop(); toast('Sync is off on this device. Your account copy is kept.'); refresh(); } }),
+      h('button', { type: 'button', class: 'quiet', id: 'sync-erase', text: 'Delete the account copy', onclick: () => confirmAct('Delete the copy of your records kept in your Claude account? Records on this device stay; other devices keep theirs but stop syncing until sync is turned on again.', 'Delete account copy', () => { syncErase(); }) })));
+  sy.append(h('p', { class: 'sans small', id: 'sync-status', 'aria-live': 'polite', text: syncLine() }));
+  v.append(sy);
+  v.append(h('h2', { text: 'Where your data lives' }), P((SY.on ? 'In this browser, and in your Claude account through sync. ' : 'In this browser, on this device, and nowhere else. ') + (persist ? '' : 'At the moment this browser is refusing to store anything, so your work will be lost when the page closes unless you export it. ') + 'Browser storage can be cleared by the browser, by private browsing, or by opening the atlas from a different place. An export is the only durable copy.'),
     P(S.lastExport ? 'Last export: ' + fmtDate(S.lastExport) + '.' : 'You have not exported yet.', 'sans small'),
     P(Object.keys(S.works).length + ' works marked, ' + S.notes.length + ' notes, ' + S.inquiries.length + ' inquiries of your own.', 'sans small muted'));
   const area = h('textarea', { class: 'code', id: 'data-area', 'aria-label': 'Export or import text', placeholder: 'An export appears here as text if you choose “Show as text”. To import, paste an export here or choose a file.' });
   const exp = (kind, show) => { const text = kind === 'json' ? JSON.stringify(Object.assign({}, S, { exported: new Date().toISOString() }), null, 1) : markdown();
     S.lastExport = today(); save();
     if (show) { area.value = text; area.focus(); area.select(); toast('Shown below. Copy it somewhere safe.'); }
-    else if (download('intellectual-atlas-' + today() + (kind === 'json' ? '.json' : '-notebook.md'), text, kind === 'json' ? 'application/json' : 'text/markdown')) toast('If no file appeared, use “Show as text” and copy it.'); };
+    else download('intellectual-atlas-' + today() + (kind === 'json' ? '.json' : '-notebook.md'), text, kind === 'json' ? 'application/json' : 'text/markdown').then(r => toast(r === 'saved' ? 'Saved.' : r === 'declined' ? 'Not saved.' : 'If no file appeared, use “Show as text” and copy it.')); };
   v.append(h('h2', { text: 'Export' }), h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', id: 'exp-json', text: 'Download full backup (.json)', onclick: () => exp('json') }), h('button', { type: 'button', id: 'exp-md', text: 'Download notebook (.md)', onclick: () => exp('md') }),
     h('button', { type: 'button', class: 'quiet', id: 'show-json', text: 'Show backup as text', onclick: () => exp('json', true) }), h('button', { type: 'button', class: 'quiet', id: 'show-md', text: 'Show notebook as text', onclick: () => exp('md', true) })),
     P('The backup holds everything and can be imported again. The notebook file is plain Markdown for reading or keeping elsewhere. Some viewers block downloads; “Show as text” always works.', 'small muted'));
@@ -7285,7 +7503,7 @@ VIEWS.data = function () {
   v.append(h('h2', { text: 'Recovery' }));
   if (bak && bak.state) v.append(P('An automatic backup was kept on ' + fmtDate(String(bak.when || '')) + ' (' + str(bak.reason, 40) + ').', 'small'), h('div', { class: 'row' }, h('button', { type: 'button', id: 'restore', text: 'Restore that backup', onclick: () => confirmAct('Go back to the automatic backup? The present state will become the backup.', 'Restore', () => { try { const old = clean(bak.state); backup('before restore'); S = old; save(); applySettings(); render(); toast('Restored.'); } catch (e) { toast('The backup could not be read.'); } }) })));
   else v.append(P('The atlas keeps one automatic backup before any import, restore or reset. There is none yet.', 'small muted'));
-  v.append(h('div', { class: 'row' }, h('button', { type: 'button', class: 'quiet', id: 'reset', text: 'Erase everything and start again', onclick: () => confirmAct('Erase all records, notes and preferences in this browser? An automatic backup is kept, but export first if you care about this data.', 'Erase', () => { backup('before reset'); S = blank(); save(); applySettings(); go('today'); }) })));
+  v.append(h('div', { class: 'row' }, h('button', { type: 'button', class: 'quiet', id: 'reset', text: 'Erase everything and start again', onclick: () => confirmAct('Erase all records, notes and preferences in this browser?' + (SY.on ? ' Sync is on, so this also erases them from your account copy and, through it, from your other devices.' : '') + ' An automatic backup is kept here, but export first if you care about this data.', 'Erase', () => { backup('before reset'); S = blank(); save(); applySettings(); go('today'); }) })));
   return v;
 };
 
@@ -7313,7 +7531,7 @@ VIEWS.welcome = function () {
 
 /* ---------- start ---------- */
 function boot() {
-  load(); applySettings();
+  load(); syncBaseline(); applySettings();
   const dl = $('#dl-works');
   D.works.forEach(w => { const l = wl(w); WORK_LABELS[l] = w.id; dl.append(h('option', { value: l })); });
   const gq = $('#q-global');
@@ -7327,8 +7545,9 @@ function boot() {
     else if (e.key === '/') { e.preventDefault(); gq.focus(); }
   });
   window.addEventListener('hashchange', () => { render(); $('#main').focus({ preventScroll: true }); });
-  $('#foot').textContent = 'Your records stay in this browser. Suggestions come from fixed local rules, not an AI. Press n for a note, / to search.';
+  $('#foot').textContent = 'Your records stay in this browser unless you turn on sync (Data). Suggestions come from fixed local rules, not an AI. Press n for a note, / to search.';
   render();
+  syncInit();
 }
 boot();
 })();

@@ -88,7 +88,7 @@ function blank() {
     works: {}, notes: [], inquiries: [],
     rec: { dismissed: {}, deferred: {}, skip: {} },
     plan: { alloc: [40, 30, 20, 10], pathway: '', inquiry: '' },
-    settings: { theme: 'auto', scale: 100 }, lastExport: '' };
+    settings: { theme: 'auto', scale: 100 }, lastExport: '', sync: { m: {}, tomb: {} } };
 }
 const str = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
 const arrOf = (v, max, n) => Array.isArray(v) ? v.filter(x => typeof x === 'string').slice(0, n || 60).map(x => x.slice(0, max)) : [];
@@ -123,8 +123,13 @@ function clean(raw) {
   s.plan.pathway = str(pl.pathway, 40); s.plan.inquiry = str(pl.inquiry, 40);
   s.settings = { theme: ['auto', 'light', 'dark'].includes(st.theme) ? st.theme : 'auto', scale: num(st.scale, 85, 140, 100) };
   s.lastExport = dateStr(raw.lastExport);
+  // Change log used by cross-device sync: when each record last changed, and when records were deleted (ms since 1970).
+  const sy = raw.sync && typeof raw.sync === 'object' ? raw.sync : {};
+  for (const k of ['m', 'tomb']) if (sy[k] && typeof sy[k] === 'object') for (const key of Object.keys(sy[k]).slice(0, 60000))
+    if (SYNC_KEY.test(key) && typeof sy[k][key] === 'number' && isFinite(sy[k][key])) s.sync[k][key] = sy[k][key];
   return s;
 }
+const SYNC_KEY = /^(sec:(profile|plan|rec)|[wnq]:[A-Za-z0-9-]{1,60})$/;
 let S, loadProblem = '';
 function load() {
   const raw = store.get(KEY);
@@ -136,7 +141,7 @@ function load() {
     S = blank();
   }
 }
-function save() { if (!store.set(KEY, JSON.stringify(S))) toast('This browser is not saving changes. Export from Data to keep your work.'); }
+function save() { syncStamp(); if (!store.set(KEY, JSON.stringify(S)) && !SY.on) toast('This browser is not saving changes. Export from Data to keep your work.'); syncSoon(); }
 function backup(reason) { store.set(BAK, JSON.stringify({ when: new Date().toISOString(), reason, state: S })); }
 // Merge an imported state into the current one without duplicating or discarding anything the reader wrote.
 function merge(inc) {

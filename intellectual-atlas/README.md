@@ -24,7 +24,7 @@ It takes aesthetic power and rereading from Bloom, the author's-question discipl
 | Portfolio | adjustable proportions, a realistic week with slack, nine starting pathways and one generated from your profile |
 | Other canons | reference lists kept beside the catalog, never merged into it: the St. John's College four-year list (270 entries), the appendix to Bloom's *The Western Canon* (859 entries in four ages), every text assigned in Columbia's Literature Humanities since 1937 (152, plus 19 instructor's-choice examples), Columbia's current Contemporary Civilization list (70 readings), and the Canon Library's catalog (1,219 works in three tiers; a synthesis of other canons, so not counted as an independent vote). Each has a Library filter by list and by year or age, a note on each work page, and a page showing what the atlas covers, where it has the author but another work, and what it leaves out. An overview page counts agreement between the lists |
 | Companions | an AI prompt builder with eleven roles and fixed ground rules; 39 places and performances (Italy first); genre-specific reading guides |
-| Data | versioned JSON export and import (merge or replace), Markdown notebook export, one automatic backup, validation of imported files |
+| Data | opt-in sync across devices through your Claude account (hosted page only), versioned JSON export and import (merge or replace), Markdown notebook export, one automatic backup, validation of imported files |
 
 ## A first ninety days for the reference reader
 
@@ -43,7 +43,7 @@ About four hours a week. In the app this is the pathway "A first ninety days".
 2. Mark what you have met. "Studied years ago" is its own status and comes with a Reactivate tool.
 3. Keep one book on the desk. Press `n` anywhere to capture a note; `/` to search.
 4. Finish a book, then begin a rereading when you want one. Earlier readings are kept.
-5. Export from Data now and then. Browser storage is not a safe place to keep years of notes.
+5. To use it on more than one device, open the hosted page signed in to Claude and turn on sync in Data on each device. Export a backup now and then anyway: sync copies deletions as faithfully as additions.
 
 ## How suggestions are made
 
@@ -63,7 +63,7 @@ Selection criteria, the reasoning behind the five categories, the comparative sh
 
 ## Quality assurance
 
-`node tests/scenarios.mjs` drives the built file in headless Chromium: 143 checks, all passing at the time of commit.
+`node tests/scenarios.mjs` drives the built file in headless Chromium: 143 checks, all passing at the time of commit. `node tests/sync.mjs` runs two simulated devices against an in-memory stand-in for the account store that follows its documented contract: 25 checks, all passing. It tests the atlas's sync logic, not the platform's real store.
 
 | Scenario | Checked |
 |---|---|
@@ -86,7 +86,8 @@ A content audit was done by reading: references to book, chapter and line number
 
 **Known limitations**
 
-- Everything is stored in the browser's local storage for the address the file was opened from. Moving the file, switching browsers or clearing site data shows an empty atlas until you import a backup.
+- Sync works only on the hosted page, signed in, and only at that page's address; a separate copy of the atlas would have a separate account copy. If two devices change the same record before either has seen the other's change, the later one wins. The first time a device turns sync on, its records are combined with the account copy, so a note deleted elsewhere but still on that device comes back once. The sync logic is tested against a stand-in for the account store, not the real one.
+- Without sync, everything is stored in the browser's local storage for the address the file was opened from. Moving the file, switching browsers or clearing site data shows an empty atlas until you import a backup.
 - Suggestions know only what you record and use simple rules.
 - The map gets crowded around heavily connected works, and needs sideways scrolling on a phone.
 - Nineteen works belong to no curated inquiry and are reached through the Library and their connections.
