@@ -1,11 +1,11 @@
 /* ---------- cross-device sync (opt-in, hosted page only) ----------
-   Records are kept in this artifact's private per-person store (db path data/users/<id>/atlas/...),
+   Records are kept in this artifact's private per-person store (the person's own collection, data/users/<id>),
    which only the signed-in person can read or write; nobody else who opens the page sees it.
    Unit of sync: one record = a section (profile, plan, recommendation feedback), a work's reading record,
    a note, or a personal inquiry. Each carries its last-change time in S.sync.m; deletions in S.sync.tomb.
    Merging keeps, per record, the newest version (a deletion beats an older edit). Ties are broken by
    comparing content, so every device reaches the same result. Appearance settings stay on each device.
-   Remote layout, in collection data/users/<id>/atlas:
+   Remote layout, in the collection data/users/<id> (an odd-length path: a collection):
      core   {sec: {profile|plan|rec: {v, m}}, q: {id: {v, m} | null}, x: {key: m}}   x = deletions
      works  {w: {id: {v, m} | null}}
      n-YYYY-MM-k  {n: {id: {v, m} | null}}   notes by quarter-month, so no document nears the 256 KiB limit */
@@ -111,7 +111,7 @@ async function syncPush() {
       else if (kind === 'w') put('works', ['w', id], e);
       else put(noteDoc(l.v), ['n', id], e);
     }
-    const col = SDB.collection('data/users/' + SUID + '/atlas');
+    const col = SDB.collection('data/users/' + SUID);
     for (const d of Object.keys(docs)) {
       const ref = col.doc(d);
       if (SREMOTE.__docs && SREMOTE.__docs.has(d)) await ref.update(docs[d]); else await ref.set(docs[d]);
@@ -147,7 +147,7 @@ function syncStart() {
   if (!SDB || !SUID || SUNSUB) return;
   SY.status = 'connecting'; SDEF = false; syncShow();
   clearTimeout(SLOADT); SLOADT = setTimeout(() => { if (!SDEF && SY.status === 'connecting') { SY.status = 'slow'; syncShow(); } }, 10000);
-  SUNSUB = SDB.collection('data/users/' + SUID + '/atlas').onSnapshot(snap => {
+  SUNSUB = SDB.collection('data/users/' + SUID).onSnapshot(snap => {
     const R = syncParse(snap); R.__docs = new Set(snap.docs.filter(d => d.exists).map(d => d.id));
     Object.defineProperty(R, '__docs', { enumerable: false });
     SREMOTE = R;
@@ -187,8 +187,8 @@ function syncEnable() {
 async function syncErase() {
   if (!SDB || !SUID) return;
   try {
-    const snap = await SDB.collection('data/users/' + SUID + '/atlas').get();
-    for (const d of snap.docs) await SDB.collection('data/users/' + SUID + '/atlas').doc(d.id).delete();
+    const snap = await SDB.collection('data/users/' + SUID).get();
+    for (const d of snap.docs) await SDB.collection('data/users/' + SUID).doc(d.id).delete();
     syncStop(); toast('The account copy is deleted. Records on this device are untouched.');
   } catch (e) { toast('Could not delete the account copy. Try again later.'); }
   refresh();

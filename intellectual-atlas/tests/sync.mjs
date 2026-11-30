@@ -41,10 +41,11 @@ async function device(name, uid = 'u_test1') {
   await page.addInitScript(uid => {
     const L = {};
     window.__snap = (id, docs) => { const f = L[id]; if (f) f({ docs: docs.map(d => ({ id: d.id, exists: true, data: () => d.data, metadata: { fromCache: false, hasPendingWrites: false } })), size: docs.length, empty: !docs.length, metadata: { fromCache: false, hasPendingWrites: false }, docChanges: () => [] }); };
-    const docRef = path => ({ id: path.split('/').pop(), path,
+    const docRef = path => (segs(path, 0), { id: path.split('/').pop(), path,
       get: async () => { const r = await window.__db('get', path); return { id: path.split('/').pop(), exists: r.exists, data: () => r.data, metadata: { fromCache: false, hasPendingWrites: false } }; },
       set: d => window.__db('set', path, d), update: d => window.__db('update', path, d).catch(() => { throw { code: 'invalid_argument', message: 'missing' }; }), delete: () => window.__db('delete', path) });
-    const colRef = path => ({ path, doc: id => docRef(path + '/' + id),
+    const segs = (p, want) => { const n = p.split('/').length; if (n % 2 !== want) throw new TypeError((want ? 'collection' : 'document') + ' path needs ' + (want ? 'an odd' : 'an even') + ' number of segments: ' + p); };
+    const colRef = path => (segs(path, 1), { path, doc: id => docRef(path + '/' + id),
       get: async () => { const ds = await window.__db('list', path); return { docs: ds.map(d => ({ id: d.id, exists: true, data: () => d.data, metadata: { fromCache: false } })), size: ds.length, empty: !ds.length, metadata: { fromCache: false } }; },
       onSnapshot: (next) => { const id = Math.random().toString(36).slice(2); L[id] = next; window.__db('sub', path, id); return () => { delete L[id]; }; } });
     const db = Object.freeze({ doc: docRef, collection: colRef });
@@ -71,8 +72,8 @@ const beforeOn = writes;
 ok(writes === beforeOn && STORE.size === 0, 'nothing is sent before sync is turned on');
 await A.page.click('#sync-on'); await settle();
 const keys = [...STORE.keys()];
-ok(keys.some(k => k.endsWith('/atlas/core')) && keys.some(k => k.endsWith('/atlas/works')) && keys.some(k => /\/atlas\/n-\d{4}-\d{2}-\d$/.test(k)), 'records are stored as core, works and notes documents', keys.join(', '));
-ok(keys.every(k => k.startsWith('data/users/u_test1/atlas/')), 'everything is under the person\'s private path');
+ok(keys.includes('data/users/u_test1/core') && keys.includes('data/users/u_test1/works') && keys.some(k => /^data\/users\/u_test1\/n-\d{4}-\d{2}-\d$/.test(k)), 'records are stored as core, works and notes documents', keys.join(', '));
+ok(keys.every(k => k.startsWith('data/users/u_test1/')), 'everything is under the person\'s private path');
 ok(/Synced/.test(await A.page.locator('#sync-status').innerText()), 'status says synced');
 
 console.log('2. A second device receives them');
@@ -131,7 +132,7 @@ ok(STORE.size === 0, 'deleting the account copy removes every document');
 ok((await st(A)).works.iliad.status === 'familiar', 'records on the device are untouched');
 
 console.log('9. Hostile data in the account copy is validated like an import');
-STORE.set('data/users/u_test1/atlas/works', { w: { iliad: { v: { status: '<img src=x onerror=window.__pwned=1>', readings: [{ edition: '<script>window.__pwned=1</script>' }] }, m: Date.now() + 1e6 }, 'bad id!': { v: { status: 'read' }, m: 1 } } });
+STORE.set('data/users/u_test1/works', { w: { iliad: { v: { status: '<img src=x onerror=window.__pwned=1>', readings: [{ edition: '<script>window.__pwned=1</script>' }] }, m: Date.now() + 1e6 }, 'bad id!': { v: { status: 'read' }, m: 1 } } });
 await go(A, 'data'); await A.page.click('#sync-on'); await settle();
 await go(A, 'work-iliad'); await wait(200);
 ok(await A.page.evaluate(() => window.__pwned === undefined) && await A.page.locator('main img, main script').count() === 0, 'nothing from the account copy runs or becomes markup');
